@@ -1,3 +1,4 @@
+import dataProviders from '@/content/marketplace/data-providers.json';
 import type { Locale } from './i18n';
 import { strategies } from './marketplace-strategies';
 
@@ -16,6 +17,7 @@ export type CatalogItem = {
   description: Localized;
   category: Category;
   packageName: string;
+  repository?: string;
   config: string;
   base?: boolean;
 };
@@ -79,7 +81,21 @@ export default defineConfig({
 });`;
 }
 
+const providerPlugins = dataProviders.map(({ id, name, en, ru }): CatalogItem => {
+  const packageName = `@tradejs/plugin-${id}`;
+  return {
+    id,
+    name,
+    description: { en, ru },
+    category: 'plugins',
+    packageName,
+    repository: `https://github.com/TradeJS-Dev/TradeJS-Plugin-${name.replaceAll(' ', '-')}`,
+    config: moduleConfig('dataProviders', packageName),
+  };
+});
+
 const plugins: CatalogItem[] = [
+  ...providerPlugins,
   {
     id: 'indicators',
     name: 'Indicators',

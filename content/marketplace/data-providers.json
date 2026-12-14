@@ -1,0 +1,50 @@
+[
+  {
+    "id": "defillama",
+    "name": "DefiLlama",
+    "en": "Track weekly changes in stablecoin supply and compare daily DEX volume with its seven-day average.",
+    "ru": "Следите за изменением объёма стейблкоинов за неделю и сравнивайте дневной оборот DEX со средним за семь дней."
+  },
+  {
+    "id": "tokenomist",
+    "name": "Tokenomist",
+    "en": "See when ARB and OP tokens unlock, how many are due in the next seven days and who receives them.",
+    "ru": "Узнайте, когда разблокируют ARB и OP, сколько токенов станет доступно за семь дней и кто их получит."
+  },
+  {
+    "id": "trading-economics",
+    "name": "Trading Economics",
+    "en": "Compare US inflation, jobs data and Fed rate decisions with forecasts recorded before each release.",
+    "ru": "Сравните данные об инфляции и занятости в США и решения ФРС по ставке с прогнозами до публикации."
+  },
+  {
+    "id": "tardis",
+    "name": "Tardis",
+    "en": "Replay historical Bybit order books and trades to estimate the cost of delays and limited liquidity.",
+    "ru": "Воспроизведите стакан и сделки Bybit, чтобы оценить влияние задержки и доступной ликвидности на цену исполнения."
+  },
+  {
+    "id": "assetfeed",
+    "name": "AssetFeed",
+    "en": "Spot spikes in Bitcoin mentions and track the daily sentiment index separately.",
+    "ru": "Находите всплески упоминаний биткоина и отдельно отслеживайте ежедневный индекс настроений."
+  },
+  {
+    "id": "glassnode",
+    "name": "Glassnode",
+    "en": "Track the 30-day change in BTC held in exchange wallets and see how it compares with a week ago.",
+    "ru": "Отслеживайте изменение баланса биржевых кошельков в BTC за 30 дней и сравнивайте его со значением недельной давности."
+  },
+  {
+    "id": "coinglass",
+    "name": "CoinGlass",
+    "en": "Compare net flows into US spot Bitcoin ETFs over the latest trading session and the last five sessions.",
+    "ru": "Сравните чистый поток средств в спотовые биткоин-ETF США за последнюю торговую сессию и за пять сессий."
+  },
+  {
+    "id": "polymarket",
+    "name": "Polymarket",
+    "en": "Track the midpoint and spread for a specific Fed decision outcome before the announcement.",
+    "ru": "Следите за котировками выбранного исхода заседания ФРС и разницей между ценами покупки и продажи."
+  }
+]

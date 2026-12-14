@@ -2,21 +2,23 @@
 
 import Link from 'next/link';
 import { Activity, ArrowRight, Plug, Puzzle } from 'lucide-react';
-import { catalog, componentPath } from '@/lib/marketplace';
+import { catalog, componentPath, marketplaceCategoryAnchor } from '@/lib/marketplace';
 import { useLocale } from './locale-provider';
 
 const featured = catalog.filter(({ id }) => ['breakout', 'bybit', 'indicators'].includes(id));
 
 const copy = {
   en: {
-    intro: 'Find ready-to-use trading strategies, exchange adapters, and plugins. Each component has a setup example for',
+    intro: 'Explore strategies, exchange adapters, data providers, and other plugins. Each component has a setup example for',
+    allPlugins: 'All plugins',
     open: 'Explore Marketplace',
     strategies: 'Strategy',
     connectors: 'Exchange adapter',
     plugins: 'Plugin',
   },
   ru: {
-    intro: 'Выберите готовую торговую стратегию, адаптер биржи или плагин. У каждого компонента есть пример подключения в',
+    intro: 'Выберите стратегию, адаптер биржи, источник данных или другой плагин. У каждого компонента есть пример подключения в',
+    allPlugins: 'Все плагины',
     open: 'Открыть Marketplace',
     strategies: 'Стратегия',
     connectors: 'Адаптер биржи',
@@ -44,12 +46,20 @@ export function MarketplacePreview() {
           <p className="mt-3 max-w-md leading-relaxed text-muted-foreground">
             {labels.intro}{' '}<code className="font-mono text-[0.86em] text-foreground">tradejs.config.ts</code>.
           </p>
-          <Link
-            href="/marketplace"
-            className="mt-6 inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
-          >
-            {labels.open} <ArrowRight size={16} aria-hidden="true" />
-          </Link>
+          <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
+            <Link
+              href="/marketplace"
+              className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+            >
+              {labels.open} <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+            <Link
+              href={`/marketplace#${marketplaceCategoryAnchor.plugins}`}
+              className="inline-flex items-center gap-2 text-sm font-semibold text-muted-foreground hover:text-foreground"
+            >
+              {labels.allPlugins} <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+          </div>
         </div>
         <ul className="divide-y divide-border rounded-xl border border-border bg-background/85">
           {featured.map((item) => {

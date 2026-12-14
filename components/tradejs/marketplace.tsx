@@ -25,7 +25,7 @@ import { StrategyReplayChart } from './strategy-replay-chart';
 const copy = {
   en: {
     title: 'Build your TradeJS setup.',
-    intro: 'Browse ready-to-use strategies, exchange adapters, and plugins for your TradeJS project.',
+    intro: 'Browse trading strategies, exchange adapters, data providers, and other plugins for your TradeJS project.',
     browse: 'Explore catalog',
     guide: 'Configuration reference',
     catalog: 'Component catalog',
@@ -49,7 +49,7 @@ const copy = {
   },
   ru: {
     title: 'Соберите свой TradeJS.',
-    intro: 'Готовые стратегии, адаптеры бирж и плагины для вашего проекта TradeJS.',
+    intro: 'Торговые стратегии, адаптеры бирж, источники данных и другие плагины для вашего проекта TradeJS.',
     browse: 'Открыть каталог',
     guide: 'Справочник по конфигурации',
     catalog: 'Каталог компонентов',
@@ -120,7 +120,7 @@ export default defineConfig(basePreset, {
   );
 }
 
-function CatalogCard({ item, downloads }: { item: CatalogItem; downloads?: NpmDownloadCount }) {
+function CatalogCard({ item, published, downloads }: { item: CatalogItem; published: boolean; downloads?: NpmDownloadCount }) {
   const { locale, t } = useLocale();
   const labels = copy[locale];
   const href = componentPath(item);
@@ -155,6 +155,11 @@ function CatalogCard({ item, downloads }: { item: CatalogItem; downloads?: NpmDo
         </div>
         <h3><Link href={href} className="marketplace-card-link">{item.name}</Link></h3>
         <p>{item.description[locale]}</p>
+        {item.repository && (
+          <a className="marketplace-card-source" href={item.repository} aria-label={`${item.name} · GitHub`}>
+            GitHub <ArrowUpRight size={14} aria-hidden="true" />
+          </a>
+        )}
         {downloads && <NpmDownloads count={downloads} compact />}
       </div>
       <div className="marketplace-card-actions">
@@ -172,7 +177,7 @@ function CatalogCard({ item, downloads }: { item: CatalogItem; downloads?: NpmDo
                 {item.description[locale]} {item.base ? labels.included : labels.merge}
               </DialogDescription>
             </DialogHeader>
-            <MarketplaceConfig item={item} />
+            <MarketplaceConfig item={item} published={published} />
             <Link className="marketplace-ask justify-self-start" href={href}>
               {labels.details} <ArrowRight size={15} />
             </Link>
@@ -183,7 +188,7 @@ function CatalogCard({ item, downloads }: { item: CatalogItem; downloads?: NpmDo
   );
 }
 
-export function Marketplace() {
+export function Marketplace({ publishedPackages }: { publishedPackages: string[] }) {
   const { locale } = useLocale();
   const labels = copy[locale];
   const filter = useSyncExternalStore<Category>(subscribeToCategory, categoryFromHash, () => 'strategies');
@@ -253,7 +258,14 @@ export function Marketplace() {
           </div>
           {results.length ? (
             <div className="marketplace-grid">
-              {results.map((item) => <CatalogCard key={item.id} item={item} downloads={downloads[item.packageName]} />)}
+              {results.map((item) => (
+                <CatalogCard
+                  key={item.id}
+                  item={item}
+                  published={publishedPackages.includes(item.packageName)}
+                  downloads={downloads[item.packageName]}
+                />
+              ))}
             </div>
           ) : (
             <div className="marketplace-empty">

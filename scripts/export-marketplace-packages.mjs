@@ -2,16 +2,20 @@ import { readFile } from 'node:fs/promises';
 
 const defaults = JSON.parse(await readFile(new URL('../content/marketplace/strategy-defaults.json', import.meta.url)));
 const strategies = await readFile(new URL('../lib/marketplace-strategies.ts', import.meta.url), 'utf8');
+const providers = JSON.parse(await readFile(new URL('../content/marketplace/data-providers.json', import.meta.url)));
 const slugs = [...strategies.matchAll(/name: '([^']+)',\s+slug: '([^']+)'/g)];
 const packages = new Map(slugs.map(([, name, slug]) => [
   `@tradejs/strategy-${['trendline', 'reverse-trendline'].includes(slug) ? 'trend-line' : slug}`,
   defaults[name].version,
 ]));
 for (const name of ['base', 'connectors', 'indicators', 'node']) packages.set(`@tradejs/${name}`, null);
+for (const { id } of providers) packages.set(`@tradejs/plugin-${id}`, null);
 
 async function packageInfo(name, pinned) {
   const url = `https://registry.npmjs.org/${encodeURIComponent(name)}`;
   const response = await fetch(url, { signal: AbortSignal.timeout(15000) });
+  // A provider can be installed from its repository before its first npm release.
+  if (response.status === 404 && name.startsWith('@tradejs/plugin-')) return;
   if (!response.ok) throw new Error(`${name}: npm returned ${response.status}`);
   const data = await response.json();
   const version = pinned ?? data['dist-tags'].latest;

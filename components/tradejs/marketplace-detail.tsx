@@ -112,7 +112,7 @@ export function MarketplaceDetail({
             <aside id="connect" className="marketplace-setup" aria-labelledby="connect-title">
               <h2 id="connect-title">{labels.setupTitle}</h2>
               <p>{item.base ? labels.included : labels.setupHelp}</p>
-              <MarketplaceConfig key={item.id} item={item} />
+              <MarketplaceConfig key={item.id} item={item} published={!!metadata} />
             </aside>
             {metadata && <MarketplacePackageInfo
               item={item}

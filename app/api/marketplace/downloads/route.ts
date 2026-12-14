@@ -1,7 +1,7 @@
-import { catalog } from '@/lib/marketplace';
+import published from '@/content/marketplace/npm-packages.json';
 import type { NpmDownloadCount, NpmDownloadCounts } from '@/lib/marketplace-packages';
 
-const packages = [...new Set(catalog.map(({ packageName }) => packageName))];
+const packages = Object.keys(published);
 const datePattern = /^\d{4}-\d{2}-\d{2}$/;
 
 async function fetchCount(packageName: string): Promise<NpmDownloadCount | null> {
