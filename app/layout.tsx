@@ -164,7 +164,7 @@ export default function RootLayout({
           </div>
         </noscript>
         <LocaleProvider>{children}</LocaleProvider>
-        <Analytics />
+        {process.env.VERCEL === '1' && <Analytics />}
       </body>
     </html>
   );
