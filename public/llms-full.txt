@@ -93,7 +93,7 @@ engine commit.
 
 ## Data provider plugins
 
-The [plugin catalog](https://tradejs.dev/marketplace#plugins) includes eight independent `@tradejs/plugin-*` packages. Each has a public repository under `TradeJS-Dev`. Follow the build instructions on its Marketplace page when a package is available only from source. Register it in `dataProviders`. Collection uses a separate command and a PostgreSQL archive. Observation mode records data without changing trading decisions.
+The [plugin catalog](https://tradejs.dev/marketplace#plugins) includes nine independent `@tradejs/plugin-*` packages. Each has a public repository under `TradeJS-Dev`. Follow the build instructions on its Marketplace page when a package is available only from source. Register it in `dataProviders`. Collection uses a separate command and a PostgreSQL archive. Observation mode records data without changing trading decisions.
 
 - [DefiLlama](https://tradejs.dev/marketplace/defillama) tracks stablecoin supply and decentralized exchange volume.
 - [Tokenomist](https://tradejs.dev/marketplace/tokenomist) tracks scheduled cliff unlocks for ARB and OP.
@@ -103,6 +103,7 @@ The [plugin catalog](https://tradejs.dev/marketplace#plugins) includes eight ind
 - [Glassnode](https://tradejs.dev/marketplace/glassnode) tracks historical changes in BTC exchange balances.
 - [CoinGlass](https://tradejs.dev/marketplace/coinglass) tracks US spot Bitcoin ETF flows over trading sessions.
 - [Polymarket](https://tradejs.dev/marketplace/polymarket) tracks verified Fed decision outcomes before an event.
+- [PredictAsiaX](https://tradejs.dev/marketplace/predictasiax) observes a binary outcome's order book. Reconstructed prices and closed candles are available for diagnostics only. Install [`@tradejs/plugin-predictasiax`](https://www.npmjs.com/package/@tradejs/plugin-predictasiax) with TradeJS `3.1.31-beta.358` or later.
 
 ## Repository Ownership
 

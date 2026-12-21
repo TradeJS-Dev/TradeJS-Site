@@ -136,6 +136,22 @@
     ],
     "source": "https://github.com/TradeJS-Dev/TradeJS"
   },
+  "@tradejs/plugin-predictasiax": {
+    "version": "0.1.0",
+    "latest": "0.1.0",
+    "node": "24.x",
+    "peerRanges": {
+      "@tradejs/types": "^3.1.31-beta.358"
+    },
+    "releases": [
+      {
+        "version": "0.1.0",
+        "date": "2026-12-21",
+        "commit": "8782abdee08f4854196554449efa88a138343a04"
+      }
+    ],
+    "source": "https://github.com/TradeJS-Dev/TradeJS-Plugin-PredictAsiaX"
+  },
   "@tradejs/strategy-adaptive-momentum-ribbon": {
     "version": "3.0.5",
     "latest": "3.0.5",

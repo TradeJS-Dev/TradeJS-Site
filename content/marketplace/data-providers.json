@@ -46,5 +46,11 @@
     "name": "Polymarket",
     "en": "Track the midpoint and spread for a specific Fed decision outcome before the announcement.",
     "ru": "Следите за котировками выбранного исхода заседания ФРС и разницей между ценами покупки и продажи."
+  },
+  {
+    "id": "predictasiax",
+    "name": "PredictAsiaX",
+    "en": "Track the order book for a Yes or No outcome and review its price history and candles before the event.",
+    "ru": "Следите за стаканом выбранного исхода «Да» или «Нет» и изучайте историю цен и свечи до события."
   }
 ]
