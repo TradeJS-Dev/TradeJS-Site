@@ -39,7 +39,7 @@ const baseStrategies = new Set([
   'trendline', 'volatility-compression-breakout', 'volume-divergence',
 ]);
 
-const strategyItems = strategies.map(({ slug, name, en, ru }): CatalogItem => {
+const strategyItems = strategies.map(({ slug, name, en, ru, repository }): CatalogItem => {
   const packageSlug = ['trendline', 'reverse-trendline'].includes(slug)
     ? 'trend-line'
     : slug;
@@ -50,6 +50,7 @@ const strategyItems = strategies.map(({ slug, name, en, ru }): CatalogItem => {
     description: { en, ru },
     category: 'strategies',
     packageName,
+    repository,
     config: moduleConfig('strategies', packageName),
     base: baseStrategies.has(slug),
   };

@@ -3,6 +3,7 @@ type Strategy = {
   slug: string;
   en: string;
   ru: string;
+  repository?: string;
 };
 
 export const strategies: Strategy[] = [
@@ -103,6 +104,20 @@ export const strategies: Strategy[] = [
     ru: 'Ищет ценовой разрыв между первой и третьей из трёх четырёхчасовых свечей.',
   },
   {
+    name: 'ImpulseFade',
+    slug: 'impulse-fade',
+    en: 'Looks for a short reversal after a high-turnover 15-minute candle.',
+    ru: 'Ищет вход на снижение после 15-минутной свечи с высоким оборотом.',
+    repository: 'https://github.com/TradeJS-Dev/TradeJS-Strategy-Impulse-Fade',
+  },
+  {
+    name: 'IntradayNoiseBreakout',
+    slug: 'intraday-noise-breakout',
+    en: 'Looks for a half-hour close beyond the usual move from the UTC day open.',
+    ru: 'Ищет закрытие получаса за пределами обычного движения от открытия дня по UTC.',
+    repository: 'https://github.com/TradeJS-Dev/TradeJS-Strategy-Intraday-Noise-Breakout',
+  },
+  {
     name: 'LiquidityTails',
     slug: 'liquidity-tails',
     en: 'Checks how price reacts when it revisits an area left by long candle wicks.',
@@ -155,6 +170,13 @@ export const strategies: Strategy[] = [
     slug: 'structure-zones',
     en: 'Looks for a bounce or break at a price zone.',
     ru: 'Ищет отбой или пробой у ценовой зоны.',
+  },
+  {
+    name: 'SweepFvgReversal',
+    slug: 'sweep-fvg-reversal',
+    en: 'Looks for a return through an hourly swing, a break of structure, and a price gap retest.',
+    ru: 'Ищет возврат за часовой экстремум, слом структуры и повторное касание ценового разрыва.',
+    repository: 'https://github.com/TradeJS-Dev/TradeJS-Strategy-Sweep-Fvg-Reversal',
   },
   {
     name: 'TradingPatterns',

@@ -128,7 +128,7 @@ function CatalogCard({ item, published, downloads }: { item: CatalogItem; publis
 
   return (
     <article className="marketplace-card" data-category={item.category}>
-      {item.category === 'strategies' ? (
+      {item.category === 'strategies' && !item.repository ? (
         <div className="marketplace-card-art">
           {item.id === 'head-and-shoulders' ? (
             <StrategyReplayChart

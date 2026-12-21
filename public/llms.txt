@@ -9,6 +9,7 @@ The fastest local setup is `npx create-tradejs`. It scaffolds a standalone proje
 - [Run your first backtest](https://docs.tradejs.dev/getting-started/first-backtest): Shortest path from a local project to a historical strategy result.
 - [Installation](https://docs.tradejs.dev/getting-started/installation): Prerequisites and `npx create-tradejs`.
 - [TradeJS Marketplace](https://tradejs.dev/marketplace): Individual pages for strategies, exchange adapters, and plugins, with rules, examples, and `tradejs.config.ts` setup.
+- Strategies available from source include [ImpulseFade](https://tradejs.dev/marketplace/impulse-fade), [IntradayNoiseBreakout](https://tradejs.dev/marketplace/intraday-noise-breakout), and [SweepFvgReversal](https://tradejs.dev/marketplace/sweep-fvg-reversal).
 - [Data provider plugins](https://tradejs.dev/marketplace#plugins) cover DeFi liquidity, token unlocks, economic releases, execution replay, sentiment, exchange balances, ETF flows, and prediction markets. Each page links to the provider's source and setup instructions.
 - [PredictAsiaX](https://tradejs.dev/marketplace/predictasiax) provides read-only order books, price history and candles for binary outcomes.
 - [Develop with an agent](https://docs.tradejs.dev/guides/develop-with-an-agent): Example prompts for strategy research, development, and backtesting.

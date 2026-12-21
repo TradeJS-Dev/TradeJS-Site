@@ -15,17 +15,23 @@ const sourceHelp = {
   ru: 'Соберите плагин с помощью Node.js 24 и Yarn 4 и установите архив в проект. Нужны PostgreSQL и сборка TradeJS с поддержкой dataProviders.',
 };
 
+const strategySourceHelp = {
+  en: 'Build the strategy from its GitHub repository with Node.js 24 and Yarn 4 before registering it in your project.',
+  ru: 'Перед подключением к проекту соберите стратегию из репозитория GitHub с помощью Node.js 24 и Yarn 4.',
+};
+
 export function MarketplaceConfig({ item, published }: { item: CatalogItem; published: boolean }) {
   const { locale } = useLocale();
+  const isStrategy = item.category === 'strategies';
 
   return (
     <div className="grid min-w-0 gap-4">
       {item.repository && !published ? (
         <div>
-          <p className="mb-2 text-sm text-muted-foreground">{sourceHelp[locale]}</p>
+          <p className="mb-2 text-sm text-muted-foreground">{(isStrategy ? strategySourceHelp : sourceHelp)[locale]}</p>
           <a
             className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline"
-            href={locale === 'ru' ? `${item.repository}/blob/main/README.ru.md` : `${item.repository}#readme`}
+            href={locale === 'ru' && !isStrategy ? `${item.repository}/blob/main/README.ru.md` : `${item.repository}#readme`}
           >
             {locale === 'ru' ? 'Инструкция по сборке на GitHub' : 'Build instructions on GitHub'}
             <ArrowUpRight size={14} aria-hidden="true" />
