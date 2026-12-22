@@ -13,7 +13,7 @@ The fastest local setup is `npx create-tradejs`. It scaffolds a standalone proje
 - Strategies available from source include [ImpulseFade](https://tradejs.dev/marketplace/impulse-fade), [IntradayNoiseBreakout](https://tradejs.dev/marketplace/intraday-noise-breakout), [SessionAgent](https://tradejs.dev/marketplace/session-agent) and [SweepFvgReversal](https://tradejs.dev/marketplace/sweep-fvg-reversal).
 - Install [AssetFeed](https://tradejs.dev/marketplace/assetfeed), [DefiLlama](https://tradejs.dev/marketplace/defillama) and [Polymarket](https://tradejs.dev/marketplace/polymarket) from npm and register each package in `dataProviders`.
 - [Data provider plugins](https://tradejs.dev/marketplace#plugins) cover DeFi liquidity, token unlocks, economic releases, execution replay, sentiment, exchange balances, ETF flows, and prediction markets. Each page links to the provider's source and setup instructions.
-- [PredictAsiaX](https://tradejs.dev/marketplace/predictasiax) archives outcome quotes. The indicator and strategy integration require plugin 0.1.1-beta.6 and TradeJS with `indicatorInputs`. Version 0.1.0 supports observation only.
+- [PredictAsiaX](https://tradejs.dev/marketplace/predictasiax) archives outcome quotes. The indicator and strategy integration use plugin 0.1.2 and TradeJS with `indicatorInputs`.
 - [Develop with an agent](https://docs.tradejs.dev/guides/develop-with-an-agent): Example prompts for strategy research, development, and backtesting.
 - [TypeScript strategy tutorial](https://docs.tradejs.dev/strategies/authoring/typescript-strategy-step-by-step): Build a typed strategy with the public authoring API.
 - [Framework API](https://docs.tradejs.dev/api/framework): Strategy, indicator, configuration, and shared TypeScript APIs.

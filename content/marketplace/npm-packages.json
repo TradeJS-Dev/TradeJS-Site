@@ -187,13 +187,18 @@
     "source": "https://github.com/TradeJS-Dev/TradeJS-Plugin-Polymarket"
   },
   "@tradejs/plugin-predictasiax": {
-    "version": "0.1.0",
-    "latest": "0.1.0",
+    "version": "0.1.2",
+    "latest": "0.1.2",
     "node": "24.x",
     "peerRanges": {
       "@tradejs/types": "^3.1.31-beta.358"
     },
     "releases": [
+      {
+        "version": "0.1.2",
+        "date": "2026-12-22",
+        "commit": "96af28482b22534d6c03f8d962b3c8f31522c000"
+      },
       {
         "version": "0.1.0",
         "date": "2026-12-21",

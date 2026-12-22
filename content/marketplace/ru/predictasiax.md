@@ -1,8 +1,10 @@
 Допустим, вы проверяете, как менялась оценка риска снижения BTCUSDT до заданной цены. При заявках на покупку по 0,26 и продажу по 0,27 индикатор покажет 26,5%. Это середина спреда выбранного исхода. Если час назад она составляла 30%, изменение равно −3,5 процентного пункта.
 
-**Версия 0.1.0 из npm** поддерживает только наблюдение. Для неё нужны Node.js 24, PostgreSQL и TradeJS с поддержкой идентификаторов рынков в адресах запросов, начиная с `3.1.31-beta.358`.
+## Установка
 
-**Для индикатора и стратегий** установите [плагин 0.1.1-beta.6](https://www.npmjs.com/package/@tradejs/plugin-predictasiax/v/0.1.1-beta.6) и [сборку TradeJS](https://github.com/TradeJS-Dev/TradeJS/tree/stable) с поддержкой `indicatorInputs`. [Выберите событие и исход](https://github.com/TradeJS-Dev/TradeJS-Plugin-PredictAsiaX/blob/main/README.ru.md#выбор-исхода), подключите сбор котировок и откройте **Indicators → PredictAsiaX** в Dashboard. Под свечами появится линия оценки. Курсор покажет спред, время котировки и изменения за час и сутки. Пропуски видны как разрывы линии.
+Установите [PredictAsiaX 0.1.2](https://www.npmjs.com/package/@tradejs/plugin-predictasiax/v/0.1.2) в проект с Node.js 24 и PostgreSQL. Для индикатора и стратегий нужна [сборка TradeJS с поддержкой `indicatorInputs`](https://github.com/TradeJS-Dev/TradeJS/commit/fddfaf95cd0d3603e385b765ffc0c3d2dff0060b) или более поздняя совместимая версия. В TradeJS 3.1.30 этой возможности нет. Задайте постоянное имя архива в `dataProviderScope`.
+
+[Выберите событие и исход](https://github.com/TradeJS-Dev/TradeJS-Plugin-PredictAsiaX/blob/main/README.ru.md#выбор-исхода), подключите сбор котировок и откройте **Indicators → PredictAsiaX** в Dashboard. Под свечами появится линия оценки. Курсор покажет спред, время котировки и изменения за час и сутки. Пропуски видны как разрывы линии.
 
 ## Ключи конфигурации
 

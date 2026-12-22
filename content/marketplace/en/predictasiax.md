@@ -1,8 +1,10 @@
 Suppose you want to track how the market prices a drop in BTCUSDT to a given level. With a best bid of 0.26 and a best ask of 0.27, the indicator shows 26.5%, the midpoint of the chosen outcome. If the midpoint was 30% an hour ago, the change is −3.5 percentage points.
 
-**Version 0.1.0 on npm** supports observation only. It requires Node.js 24, PostgreSQL and TradeJS with support for market IDs in request paths, available from `3.1.31-beta.358`.
+## Installation
 
-**For the indicator and strategies**, install [plugin 0.1.1-beta.6](https://www.npmjs.com/package/@tradejs/plugin-predictasiax/v/0.1.1-beta.6) and a compatible [TradeJS build](https://github.com/TradeJS-Dev/TradeJS/tree/stable) with `indicatorInputs`. [Choose an event and outcome](https://github.com/TradeJS-Dev/TradeJS-Plugin-PredictAsiaX#readme), start collecting quotes and select **Indicators → PredictAsiaX** in Dashboard. The line appears below the candles. Move the cursor to see the spread, quote time and changes over one and 24 hours. Missing quotes leave gaps in the line.
+Install [PredictAsiaX 0.1.2](https://www.npmjs.com/package/@tradejs/plugin-predictasiax/v/0.1.2) in a project with Node.js 24 and PostgreSQL. For the indicator and strategy inputs, use [TradeJS with `indicatorInputs`](https://github.com/TradeJS-Dev/TradeJS/commit/fddfaf95cd0d3603e385b765ffc0c3d2dff0060b) or a later compatible build. TradeJS 3.1.30 lacks this support. Set a stable `dataProviderScope` for the archive.
+
+[Choose an event and outcome](https://github.com/TradeJS-Dev/TradeJS-Plugin-PredictAsiaX#readme), start collecting quotes and select **Indicators → PredictAsiaX** in Dashboard. The line appears below the candles. Move the cursor to see the spread, quote time and changes over one and 24 hours. Missing quotes leave gaps in the line.
 
 ## Configuration keys
 

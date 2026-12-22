@@ -11,8 +11,8 @@ const installHelp = {
 };
 
 const indicatorHelp = {
-  en: 'For the indicator and strategy inputs, install this beta with a TradeJS build that supports indicatorInputs. Version 0.1.0 supports observation only.',
-  ru: 'Для индикатора и стратегий установите эту бета-версию и сборку TradeJS с поддержкой indicatorInputs. Версия 0.1.0 поддерживает только наблюдение.',
+  en: 'Install the plugin in your project. The indicator requires a TradeJS build with indicatorInputs and the indicator series route.',
+  ru: 'Установите плагин в папке проекта. Для индикатора нужна сборка TradeJS с поддержкой indicatorInputs и загрузки ряда для графика.',
 };
 
 const sourceHelp = {
