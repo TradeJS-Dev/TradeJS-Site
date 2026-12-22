@@ -5,7 +5,7 @@ import { Activity, ArrowRight, Plug, Puzzle } from 'lucide-react';
 import { catalog, componentPath, marketplaceCategoryAnchor } from '@/lib/marketplace';
 import { useLocale } from './locale-provider';
 
-const featured = catalog.filter(({ id }) => ['breakout', 'bybit', 'indicators'].includes(id));
+const featured = catalog.filter(({ id }) => ['breakout', 'bybit', 'indicators', 'predictasiax'].includes(id));
 
 const copy = {
   en: {
@@ -15,6 +15,7 @@ const copy = {
     strategies: 'Strategy',
     connectors: 'Exchange adapter',
     plugins: 'Plugin',
+    dataProvider: 'Data provider',
   },
   ru: {
     intro: 'Выберите стратегию, адаптер биржи, источник данных или другой плагин. У каждого компонента есть пример подключения в',
@@ -23,6 +24,7 @@ const copy = {
     strategies: 'Стратегия',
     connectors: 'Адаптер биржи',
     plugins: 'Плагин',
+    dataProvider: 'Источник данных',
   },
 } as const;
 
@@ -75,7 +77,9 @@ export function MarketplacePreview() {
                   </span>
                   <span className="flex min-w-0 flex-1 flex-wrap items-baseline justify-between gap-x-3">
                     <span className="font-semibold text-foreground">{item.name}</span>
-                    <span className="text-sm text-muted-foreground">{labels[item.category]}</span>
+                    <span className="text-sm text-muted-foreground">
+                      {item.id === 'predictasiax' ? labels.dataProvider : labels[item.category]}
+                    </span>
                   </span>
                   <ArrowRight size={16} aria-hidden="true" className="shrink-0 text-muted-foreground group-hover:text-primary" />
                 </Link>

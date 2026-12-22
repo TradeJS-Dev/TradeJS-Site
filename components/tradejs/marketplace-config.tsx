@@ -10,6 +10,11 @@ const installHelp = {
   ru: 'Если пакет ещё не установлен, выполните команду в папке проекта.',
 };
 
+const indicatorHelp = {
+  en: 'For the indicator and strategy inputs, install this beta with a TradeJS build that supports indicatorInputs. Version 0.1.0 supports observation only.',
+  ru: 'Для индикатора и стратегий установите эту бета-версию и сборку TradeJS с поддержкой indicatorInputs. Версия 0.1.0 поддерживает только наблюдение.',
+};
+
 const sourceHelp = {
   en: 'Build the plugin with Node.js 24 and Yarn 4, then install the archive in your project. You need PostgreSQL and a TradeJS build with dataProviders support.',
   ru: 'Соберите плагин с помощью Node.js 24 и Yarn 4 и установите архив в проект. Нужны PostgreSQL и сборка TradeJS с поддержкой dataProviders.',
@@ -39,7 +44,9 @@ export function MarketplaceConfig({ item, published }: { item: CatalogItem; publ
         </div>
       ) : (
         <div>
-          <p className="mb-2 text-sm text-muted-foreground">{installHelp[locale]}</p>
+          <p className="mb-2 text-sm text-muted-foreground">
+            {(item.id === 'predictasiax' ? indicatorHelp : installHelp)[locale]}
+          </p>
           <MarketplaceCodeBlock title="npm" code={installCommand(item)} kind="install" />
         </div>
       )}

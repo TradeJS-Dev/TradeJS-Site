@@ -103,7 +103,7 @@ The [plugin catalog](https://tradejs.dev/marketplace#plugins) includes nine inde
 - [Glassnode](https://tradejs.dev/marketplace/glassnode) tracks historical changes in BTC exchange balances.
 - [CoinGlass](https://tradejs.dev/marketplace/coinglass) tracks US spot Bitcoin ETF flows over trading sessions.
 - [Polymarket](https://tradejs.dev/marketplace/polymarket) tracks verified Fed decision outcomes before an event.
-- [PredictAsiaX](https://tradejs.dev/marketplace/predictasiax) observes a binary outcome's order book. Reconstructed prices and closed candles are available for diagnostics only. Install [`@tradejs/plugin-predictasiax`](https://www.npmjs.com/package/@tradejs/plugin-predictasiax) with TradeJS `3.1.31-beta.358` or later.
+- [PredictAsiaX](https://tradejs.dev/marketplace/predictasiax) archives quotes for one reviewed outcome. [Version 0.1.0](https://www.npmjs.com/package/@tradejs/plugin-predictasiax/v/0.1.0) is observe-only. The [indicator beta](https://www.npmjs.com/package/@tradejs/plugin-predictasiax/v/0.1.1-beta.6) requires TradeJS with `indicatorInputs`. It plots the midpoint at candle close and reports changes over one and 24 hours. Strategies opt in separately. Backtests use a pinned snapshot. Reconstructed prices and candles are diagnostic only.
 
 ## Repository Ownership
 

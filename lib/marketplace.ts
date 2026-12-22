@@ -166,6 +166,7 @@ export default defineConfig(basePreset);`,
 export const catalog = [...strategyItems, ...connectors, ...plugins];
 
 const installPackages: Record<string, string[]> = {
+  predictasiax: ['@tradejs/plugin-predictasiax@0.1.1-beta.6'],
   'london-breakout': ['@tradejs/strategy-london-breakout@0.0.2'],
   'trend-pullback': ['@tradejs/strategy-trend-pullback@0.1.2'],
   'trading-patterns': [

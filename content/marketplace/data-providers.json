@@ -50,7 +50,7 @@
   {
     "id": "predictasiax",
     "name": "PredictAsiaX",
-    "en": "Track the order book for a Yes or No outcome and review its price history and candles before the event.",
-    "ru": "Следите за стаканом выбранного исхода «Да» или «Нет» и изучайте историю цен и свечи до события."
+    "en": "Track how the market prices an event. The indicator plots the midpoint below the chart and uses the same archived quotes for strategy backtests.",
+    "ru": "Следите за рыночной оценкой события под графиком цены. Индикатор и бэктест стратегии используют одни и те же котировки из архива."
   }
 ]
