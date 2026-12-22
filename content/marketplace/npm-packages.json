@@ -136,6 +136,56 @@
     ],
     "source": "https://github.com/TradeJS-Dev/TradeJS"
   },
+  "@tradejs/plugin-assetfeed": {
+    "version": "0.1.1",
+    "latest": "0.1.1",
+    "node": "24.x",
+    "peerRanges": {
+      "@tradejs/node": "^3.1.31-beta.352",
+      "@tradejs/infra": "^3.1.31-beta.352",
+      "@tradejs/types": "^3.1.31-beta.352"
+    },
+    "releases": [
+      {
+        "version": "0.1.1",
+        "date": "2026-12-20",
+        "commit": "25582a78832ed2618babd2b5c76425a0db8d07a3"
+      }
+    ],
+    "source": "https://github.com/TradeJS-Dev/TradeJS-Plugin-AssetFeed"
+  },
+  "@tradejs/plugin-defillama": {
+    "version": "0.3.1",
+    "latest": "0.3.1",
+    "node": "24.x",
+    "peerRanges": {
+      "@tradejs/types": "^3.1.31-beta.348"
+    },
+    "releases": [
+      {
+        "version": "0.3.1",
+        "date": "2026-12-21",
+        "commit": "a2829cbe230776eff95096b6db3f1f9ac36fffbd"
+      }
+    ],
+    "source": "https://github.com/TradeJS-Dev/TradeJS-Plugin-DefiLlama"
+  },
+  "@tradejs/plugin-polymarket": {
+    "version": "0.2.1",
+    "latest": "0.2.1",
+    "node": "24.x",
+    "peerRanges": {
+      "@tradejs/types": "^3.1.31-beta.348"
+    },
+    "releases": [
+      {
+        "version": "0.2.1",
+        "date": "2026-12-21",
+        "commit": "2f7efe7cfc11ac7dea8ef121cc6fd5b622910cd7"
+      }
+    ],
+    "source": "https://github.com/TradeJS-Dev/TradeJS-Plugin-Polymarket"
+  },
   "@tradejs/plugin-predictasiax": {
     "version": "0.1.0",
     "latest": "0.1.0",
@@ -225,6 +275,28 @@
       }
     ],
     "source": "https://github.com/TradeJS-Dev/TradeJS-Strategy-AdaptiveTrendChannel"
+  },
+  "@tradejs/strategy-bat": {
+    "version": "0.1.2",
+    "latest": "0.1.2",
+    "node": "24.x",
+    "peerRanges": {
+      "@tradejs/core": "^3.0.1",
+      "@tradejs/types": "^3.0.1"
+    },
+    "releases": [
+      {
+        "version": "0.1.2",
+        "date": "2026-09-14",
+        "commit": "43f1c09c082c36a75de0b4be34b057f7f6b7e94c"
+      },
+      {
+        "version": "0.1.1",
+        "date": "2026-09-08",
+        "commit": "b5440370102d6c164e34ee01108dc921c1236408"
+      }
+    ],
+    "source": "https://github.com/TradeJS-Dev/TradeJS-Strategy-Bat"
   },
   "@tradejs/strategy-breakout": {
     "version": "3.0.4",
@@ -417,6 +489,28 @@
       }
     ],
     "source": "https://github.com/TradeJS-Dev/TradeJS-Strategy-Dragon"
+  },
+  "@tradejs/strategy-five-zero": {
+    "version": "0.1.2",
+    "latest": "0.1.2",
+    "node": "24.x",
+    "peerRanges": {
+      "@tradejs/core": "^3.0.1",
+      "@tradejs/types": "^3.0.1"
+    },
+    "releases": [
+      {
+        "version": "0.1.2",
+        "date": "2026-09-14",
+        "commit": "902617befad57a013b43b74d29faa879bafc5f69"
+      },
+      {
+        "version": "0.1.1",
+        "date": "2026-09-08",
+        "commit": "e07e54ff4763f783b01005f2ab7c9b16b1fd312d"
+      }
+    ],
+    "source": "https://github.com/TradeJS-Dev/TradeJS-Strategy-Five-Zero"
   },
   "@tradejs/strategy-flag": {
     "version": "0.1.7",
@@ -885,6 +979,65 @@
       }
     ],
     "source": "https://github.com/TradeJS-Dev/TradeJS-Strategy-RelativeRotation"
+  },
+  "@tradejs/strategy-ridge-m15": {
+    "version": "0.1.9",
+    "latest": "0.1.9",
+    "node": "24.x",
+    "peerRanges": {
+      "@tradejs/core": "^3.1.30 || >=3.1.31-beta.323 <3.1.31",
+      "@tradejs/types": "^3.1.30 || >=3.1.31-beta.323 <3.1.31"
+    },
+    "releases": [
+      {
+        "version": "0.1.9",
+        "date": "2026-12-16",
+        "commit": "d707105ec350e7d681c0d52d21a6e29bd53b9510"
+      },
+      {
+        "version": "0.1.8",
+        "date": "2026-12-05",
+        "commit": "dda2b303ba73b214489a489695f88b98a83c2dc8"
+      },
+      {
+        "version": "0.1.7",
+        "date": "2026-11-27",
+        "commit": "c52e8a9acab5224375ba3462dd00cc69a3a195f7"
+      },
+      {
+        "version": "0.1.6",
+        "date": "2026-11-26",
+        "commit": "3c6f36cc65b7e73f8bd2aac6bab7ee9c59691664"
+      },
+      {
+        "version": "0.1.5",
+        "date": "2026-11-26",
+        "commit": "9e3b9abcaaef5f46577d916bda60a3881c1f9bc4"
+      }
+    ],
+    "source": "https://github.com/TradeJS-Dev/TradeJS-Strategy-RidgeM15"
+  },
+  "@tradejs/strategy-shark": {
+    "version": "0.1.2",
+    "latest": "0.1.2",
+    "node": "24.x",
+    "peerRanges": {
+      "@tradejs/core": "^3.0.1",
+      "@tradejs/types": "^3.0.1"
+    },
+    "releases": [
+      {
+        "version": "0.1.2",
+        "date": "2026-09-14",
+        "commit": "ce9f45c0e91468981beaaf53731ca0312038f955"
+      },
+      {
+        "version": "0.1.1",
+        "date": "2026-09-08",
+        "commit": "fea7faa1c3a870bf0dd78731d51e91043fec4d82"
+      }
+    ],
+    "source": "https://github.com/TradeJS-Dev/TradeJS-Strategy-Shark"
   },
   "@tradejs/strategy-structure-zones": {
     "version": "3.0.7",

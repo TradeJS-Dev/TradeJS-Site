@@ -86,8 +86,7 @@ Use AI during research to discover candidate pockets in backtest exports, valida
 - `@tradejs/strategy-kit`: MIT-licensed, browser-safe, strategy-neutral authoring helpers exposed through explicit subpaths.
 - `@tradejs/strategy-*`: BUSL-1.1 independently versioned strategy plugins. Each package maps to one repository, except `@tradejs/strategy-trend-line`, which intentionally contains both TrendLine and ReverseTrendLine because they share family mechanics.
 
-`@tradejs/strategies` no longer exists. `@tradejs/base` is non-empty and
-depends on the complete public strategy catalog. A project may omit the preset,
+`@tradejs/base` provides a selection of strategies. A project may omit the preset,
 select packages explicitly, or add private npm strategy packages without an
 engine commit.
 
@@ -95,14 +94,14 @@ engine commit.
 
 The [plugin catalog](https://tradejs.dev/marketplace#plugins) includes nine independent `@tradejs/plugin-*` packages. Each has a public repository under `TradeJS-Dev`. Follow the build instructions on its Marketplace page when a package is available only from source. Register it in `dataProviders`. Collection uses a separate command and a PostgreSQL archive. Observation mode records data without changing trading decisions.
 
-- [DefiLlama](https://tradejs.dev/marketplace/defillama) tracks stablecoin supply and decentralized exchange volume.
+- [DefiLlama](https://tradejs.dev/marketplace/defillama) tracks stablecoin supply and decentralized exchange volume. Install [`@tradejs/plugin-defillama`](https://www.npmjs.com/package/@tradejs/plugin-defillama) from npm.
 - [Tokenomist](https://tradejs.dev/marketplace/tokenomist) tracks scheduled cliff unlocks for ARB and OP.
 - [Trading Economics](https://tradejs.dev/marketplace/trading-economics) compares US economic releases with earlier forecasts.
 - [Tardis](https://tradejs.dev/marketplace/tardis) replays Bybit order books and trades for execution diagnostics.
-- [AssetFeed](https://tradejs.dev/marketplace/assetfeed) tracks Bitcoin mentions and sentiment.
+- [AssetFeed](https://tradejs.dev/marketplace/assetfeed) tracks Bitcoin mentions and sentiment. Install [`@tradejs/plugin-assetfeed`](https://www.npmjs.com/package/@tradejs/plugin-assetfeed) from npm.
 - [Glassnode](https://tradejs.dev/marketplace/glassnode) tracks historical changes in BTC exchange balances.
 - [CoinGlass](https://tradejs.dev/marketplace/coinglass) tracks US spot Bitcoin ETF flows over trading sessions.
-- [Polymarket](https://tradejs.dev/marketplace/polymarket) tracks verified Fed decision outcomes before an event.
+- [Polymarket](https://tradejs.dev/marketplace/polymarket) tracks verified Fed decision outcomes before an event. Install [`@tradejs/plugin-polymarket`](https://www.npmjs.com/package/@tradejs/plugin-polymarket) from npm.
 - [PredictAsiaX](https://tradejs.dev/marketplace/predictasiax) archives quotes for one reviewed outcome. [Version 0.1.0](https://www.npmjs.com/package/@tradejs/plugin-predictasiax/v/0.1.0) is observe-only. The [indicator beta](https://www.npmjs.com/package/@tradejs/plugin-predictasiax/v/0.1.1-beta.6) requires TradeJS with `indicatorInputs`. It plots the midpoint at candle close and reports changes over one and 24 hours. Strategies opt in separately. Backtests use a pinned snapshot. Reconstructed prices and candles are diagnostic only.
 
 ## Repository Ownership
@@ -123,7 +122,8 @@ Published packages: https://www.npmjs.com/org/tradejs
 
 - Installation: https://docs.tradejs.dev/getting-started/installation
 - Marketplace for strategies, exchange adapters, and plugins: https://tradejs.dev/marketplace. Component pages cover behavior, configuration keys, and setup.
-- Build [ImpulseFade](https://tradejs.dev/marketplace/impulse-fade), [IntradayNoiseBreakout](https://tradejs.dev/marketplace/intraday-noise-breakout), and [SweepFvgReversal](https://tradejs.dev/marketplace/sweep-fvg-reversal) from their public source repositories.
+- Install the harmonic pattern strategies [Bat](https://tradejs.dev/marketplace/bat), [FiveZero](https://tradejs.dev/marketplace/five-zero) and [Shark](https://tradejs.dev/marketplace/shark) from npm. [RidgeM15](https://tradejs.dev/marketplace/ridge-m15) is a separate npm package that ranks signals from six strategies across a portfolio.
+- Build [ImpulseFade](https://tradejs.dev/marketplace/impulse-fade), [IntradayNoiseBreakout](https://tradejs.dev/marketplace/intraday-noise-breakout), [SessionAgent](https://tradejs.dev/marketplace/session-agent) and [SweepFvgReversal](https://tradejs.dev/marketplace/sweep-fvg-reversal) from their public source repositories. SessionAgent registers a single-symbol prototype by default. Its portfolio version requires a coordinating host.
 - Develop with an agent: https://docs.tradejs.dev/guides/develop-with-an-agent
 - Root user and first login: https://docs.tradejs.dev/getting-started/root-user
 - First backtest: https://docs.tradejs.dev/getting-started/first-backtest

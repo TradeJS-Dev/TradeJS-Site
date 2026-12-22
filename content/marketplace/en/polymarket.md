@@ -1,5 +1,9 @@
 Follow the price of a single outcome before a Fed decision. With a best bid of 0.59 and a best ask of 0.61, the midpoint is 60% and the spread is two percentage points. A midpoint of 54% an hour earlier gives a change of +6 points.
 
+## Installation
+
+Install `@tradejs/plugin-polymarket` from npm in your TradeJS project and add it to `dataProviders`. Use Node.js 24, PostgreSQL, `@tradejs/types` in the `^3.1.31-beta.348` range and a TradeJS build that can turn event quotes into strategy inputs. TradeJS 3.1.30 lacks this support. Set a stable `dataProviderScope` for the project’s archive.
+
 ## Configuration keys
 
 | Key | Default value | Purpose |

@@ -54,6 +54,15 @@ export const exitExamples: Record<string, ExitExample> = {
     keys: ["ADAPTIVE_TREND_CHANNEL_EXIT_ON_CHANNEL_BREAK","ADAPTIVE_TREND_CHANNEL_EXIT_ON_OPPOSITE_FLIP","ADAPTIVE_TREND_CHANNEL_EXIT_CONFIRMATION_BARS"],
     outcome: 'close',
   },
+  'bat': {
+    trigger: {
+      en: "An opposite Bat confirms at D.",
+      ru: "Подтверждается точка D встречной фигуры Bat.",
+    },
+    keys: ["BAT_EXIT_ON_OPPOSITE_PATTERN"],
+    outcome: 'close',
+    plot: 'opposite',
+  },
   'crab': {
     trigger: {
       en: "The last pivot of an opposite Crab pattern is confirmed.",
@@ -96,6 +105,15 @@ export const exitExamples: Record<string, ExitExample> = {
       ru: "Пробой линии подтверждает встречную фигуру Dragon.",
     },
     keys: ["DRAGON_EXIT_ON_OPPOSITE_PATTERN"],
+    outcome: 'close',
+    plot: 'opposite',
+  },
+  'five-zero': {
+    trigger: {
+      en: "An opposite 5-0 pattern confirms at D.",
+      ru: "Подтверждается точка D встречной фигуры «5-0».",
+    },
+    keys: ["FIVE_ZERO_EXIT_ON_OPPOSITE_PATTERN"],
     outcome: 'close',
     plot: 'opposite',
   },
@@ -224,6 +242,15 @@ export const exitExamples: Record<string, ExitExample> = {
     keys: ["REVERSE_TRENDLINE_FAILED_BOUNCE_EXIT_PCT"],
     outcome: 'close',
     plot: 'line',
+  },
+  'shark': {
+    trigger: {
+      en: "An opposite Shark confirms at C.",
+      ru: "Подтверждается точка C встречной фигуры Shark.",
+    },
+    keys: ["SHARK_EXIT_ON_OPPOSITE_PATTERN"],
+    outcome: 'close',
+    plot: 'opposite',
   },
   'structure-zones': {
     trigger: {

@@ -52,6 +52,10 @@ const additionalData: Record<string, Record<'en' | 'ru', string>> = {
     en: 'Symbol candles and Bitcoin reference candles.',
     ru: 'Свечи инструмента и справочные свечи биткоина.',
   },
+  'ridge-m15': {
+    en: '15-minute and hourly candles, including BTCUSDT, and historical funding rates for replay.',
+    ru: '15-минутные и часовые свечи, включая BTCUSDT, и история ставок фандинга для повтора.',
+  },
   'value-area-reclaim': {
     en: 'Complete 15-minute candle history for the volume profile.',
     ru: 'Полная история 15-минутных свечей для профиля объёма.',

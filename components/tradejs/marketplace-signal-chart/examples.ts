@@ -65,6 +65,18 @@ export const examples = {
       },
     ],
   },
+  bat: {
+    closes: [40, 29, 17, 38, 63, 78, 64, 51, 60, 71, 52, 33, 23, 26, 29, 39],
+    wicks: { 2: [12, 31], 5: [62, 82], 7: [47, 65], 9: [59, 75], 12: [20, 33], 13: [22, 28] },
+    guides: [
+      { points: [[2, 12], [5, 82], [7, 47], [9, 75], [12, 20]], color: 'blue', solid: true },
+      { points: [[2, 12], [15, 12]] },
+    ],
+    markers: [
+      { bar: 12, en: 'D sits just above the first low at X.', ru: 'Точка D чуть выше первого минимума X.' },
+      { bar: 14, en: 'Two higher lows confirm D.', ru: 'Два следующих минимума выше D и подтверждают разворот.' },
+    ],
+  },
   breakout: {
     closes: [28, 37, 49, 46, 57, 50, 55, 49, 53, 58, 69, 65, 79, 76, 87],
     zones: [{ bars: [3, 9], prices: [46, 61] }],
@@ -241,6 +253,18 @@ export const examples = {
         en: 'Price closes above the descending line through the head and hump.',
         ru: 'Цена закрывается выше нисходящей линии через голову и горб.',
       },
+    ],
+  },
+  'five-zero': {
+    closes: [44, 37, 28, 36, 44, 50, 37, 26, 18, 39, 67, 82, 69, 54, 59, 63, 74],
+    wicks: { 2: [24, 39], 3: [27, 40], 5: [43, 54], 8: [14, 30], 11: [68, 86], 13: [50, 69] },
+    guides: [
+      { points: [[2, 24], [5, 54], [8, 14], [11, 86], [13, 50]], color: 'blue', solid: true },
+      { points: [[8, 50], [16, 50]] },
+    ],
+    markers: [
+      { bar: 13, en: 'D is halfway back from C to B.', ru: 'Точка D находится на полпути от C к B.' },
+      { bar: 15, en: 'Two more candles confirm the low. The target is C.', ru: 'Ещё две свечи подтверждают минимум. Цель находится на уровне C.' },
     ],
   },
   flag: {
@@ -621,6 +645,29 @@ export const examples = {
         en: 'Price tests the line and turns down from it.',
         ru: 'Цена касается линии и разворачивается вниз.',
       },
+    ],
+  },
+  'ridge-m15': {
+    closes: [30, 42, 40, 36, 45, 50, 47, 41, 46, 52, 62, 66, 64, 75, 79],
+    guides: [
+      { points: [[9, 31], [14, 31]] },
+      { points: [[9, 89], [14, 89]], color: 'blue' },
+    ],
+    markers: [
+      { bar: 9, en: 'A TradingPatterns long qualifies for an extra check.', ru: 'Сигнал TradingPatterns на лонг прошёл отбор для дополнительной проверки.' },
+      { bar: 10, en: 'The next candle closes higher without touching the stop or target. Entry is possible at the next open.', ru: 'Следующая свеча закрывается ростом, не касаясь стопа и цели. Вход возможен на следующем открытии.' },
+    ],
+  },
+  shark: {
+    closes: [44, 31, 18, 38, 62, 74, 63, 53, 68, 82, 66, 44, 21, 26, 30, 43],
+    wicks: { 2: [14, 34], 5: [62, 78], 7: [48, 65], 9: [66, 86], 12: [16, 43] },
+    guides: [
+      { points: [[2, 14], [5, 78], [7, 48], [9, 86], [12, 16]], color: 'blue', solid: true },
+      { points: [[5, 78], [10, 78]] },
+    ],
+    markers: [
+      { bar: 12, en: 'After B rises above X, C returns close to O.', ru: 'После пробоя X в точке B цена возвращается к уровню O в точке C.' },
+      { bar: 14, en: 'Two more candles confirm the low at C.', ru: 'Ещё две свечи подтверждают минимум C.' },
     ],
   },
   'structure-zones': {

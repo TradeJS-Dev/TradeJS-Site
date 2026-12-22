@@ -1,10 +1,11 @@
 import { readFile } from 'node:fs/promises';
+import { strategies } from '../lib/marketplace-strategies.ts';
 
 const defaults = JSON.parse(await readFile(new URL('../content/marketplace/strategy-defaults.json', import.meta.url)));
-const strategies = await readFile(new URL('../lib/marketplace-strategies.ts', import.meta.url), 'utf8');
 const providers = JSON.parse(await readFile(new URL('../content/marketplace/data-providers.json', import.meta.url)));
-const slugs = [...strategies.matchAll(/name: '([^']+)',\s+slug: '([^']+)'/g)];
-const packages = new Map(slugs.map(([, name, slug]) => [
+// Strategies built from source have no npm release or exported defaults.
+const published = strategies.filter(({ repository }) => !repository);
+const packages = new Map(published.map(({ name, slug }) => [
   `@tradejs/strategy-${['trendline', 'reverse-trendline'].includes(slug) ? 'trend-line' : slug}`,
   defaults[name].version,
 ]));
@@ -22,7 +23,7 @@ async function packageInfo(name, pinned) {
   const manifest = data.versions[version];
   if (!manifest) throw new Error(`${name}@${version} is missing from npm`);
   const peerRanges = Object.fromEntries(Object.entries(manifest.peerDependencies ?? {}).filter(([key]) =>
-    ['@tradejs/core', '@tradejs/node', '@tradejs/types'].includes(key),
+    ['@tradejs/core', '@tradejs/infra', '@tradejs/node', '@tradejs/types'].includes(key),
   ));
   const releases = Object.entries(data.time)
     .filter(([key]) => /^\d+\.\d+\.\d+$/.test(key) && data.versions[key])

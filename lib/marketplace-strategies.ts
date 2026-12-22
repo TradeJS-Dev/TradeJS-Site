@@ -38,6 +38,12 @@ export const strategies: Strategy[] = [
     ru: 'Ищет смену направления в канале, который меняется вслед за ценой.',
   },
   {
+    name: 'Bat',
+    slug: 'bat',
+    en: 'Looks for a reversal after price retraces 88.6% of the first leg of a Bat pattern.',
+    ru: 'Ищет разворот после отката на 88,6% первого движения фигуры Bat.',
+  },
+  {
     name: 'Crab',
     slug: 'crab',
     en: 'Looks for a reversal after five price extremes form an XABCD pattern.',
@@ -66,6 +72,12 @@ export const strategies: Strategy[] = [
     slug: 'dragon',
     en: 'Looks for a reversal from four price extremes and confirms it with a line break.',
     ru: 'Ищет разворот по четырём крайним точкам цены и подтверждает его пробоем линии.',
+  },
+  {
+    name: 'FiveZero',
+    slug: 'five-zero',
+    en: 'Waits for a reversal near the midpoint of the B–C move in a 5-0 pattern.',
+    ru: 'Ждёт разворота около середины движения B–C в фигуре «5-0».',
   },
   {
     name: 'Flag',
@@ -164,6 +176,25 @@ export const strategies: Strategy[] = [
     slug: 'reverse-trendline',
     en: 'Looks for a bounce or reversal near a support or resistance line.',
     ru: 'Ищет отбой или разворот у линии поддержки или сопротивления.',
+  },
+  {
+    name: 'RidgeM15',
+    slug: 'ridge-m15',
+    en: 'Ranks signals from six strategies across symbols and checks additional entries on a 15-minute candle.',
+    ru: 'Ранжирует сигналы шести стратегий по всему портфелю и проверяет дополнительные входы на 15-минутной свече.',
+  },
+  {
+    name: 'SessionAgent',
+    slug: 'session-agent',
+    en: 'Looks for trades near the open of the Tokyo and New York sessions. Standard registration runs the single-symbol prototype.',
+    ru: 'Ищет сделки на открытии сессий Токио и Нью-Йорка. Обычное подключение запускает прототип для одного инструмента.',
+    repository: 'https://github.com/TradeJS-Dev/TradeJS-Strategy-Session-Agent',
+  },
+  {
+    name: 'Shark',
+    slug: 'shark',
+    en: 'Looks for a reversal near the start of the O–X move after price breaks past X.',
+    ru: 'Ищет разворот у начала движения O–X после того, как цена вышла за точку X.',
   },
   {
     name: 'StructureZones',

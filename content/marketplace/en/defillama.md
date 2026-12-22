@@ -1,5 +1,9 @@
 Compare a network's stablecoin supply with worldwide supply, or check whether its decentralized exchanges traded more than usual. The public API works without a key.
 
+## Installation
+
+Install `@tradejs/plugin-defillama` from npm in your TradeJS project and add it to `dataProviders`. Use Node.js 24, PostgreSQL and a TradeJS build with data provider API v1 and `data:sync`. The plugin requires `@tradejs/types` in the `^3.1.31-beta.348` range. TradeJS 3.1.30 lacks the required data provider API.
+
 ## Read the daily figures
 
 For `SOLUSDT` and `RAYUSDT` the plugin uses Solana. If yesterday's DEX volume was $120 million and the previous seven days averaged $80 million, `dexVolumeVs7d` is 1.5. The stablecoin series reports a percentage change over seven days in `stableSupplyChange7dPct`.
