@@ -154,6 +154,22 @@
     ],
     "source": "https://github.com/TradeJS-Dev/TradeJS-Plugin-AssetFeed"
   },
+  "@tradejs/plugin-cryptohftdata": {
+    "version": "0.1.1",
+    "latest": "0.1.1",
+    "node": "24.x",
+    "peerRanges": {
+      "@tradejs/types": "^3.1.30"
+    },
+    "releases": [
+      {
+        "version": "0.1.1",
+        "date": "2026-12-26",
+        "commit": "7bfc5137d3273ca742613542a36bd073662fa0fc"
+      }
+    ],
+    "source": "https://github.com/TradeJS-Dev/TradeJS-Plugin-CryptoHFTData"
+  },
   "@tradejs/plugin-defillama": {
     "version": "0.3.1",
     "latest": "0.3.1",

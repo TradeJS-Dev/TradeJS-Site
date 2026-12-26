@@ -97,6 +97,7 @@ The [plugin catalog](https://tradejs.dev/marketplace#plugins) includes nine inde
 - [DefiLlama](https://tradejs.dev/marketplace/defillama) tracks stablecoin supply and decentralized exchange volume. Install [`@tradejs/plugin-defillama`](https://www.npmjs.com/package/@tradejs/plugin-defillama) from npm.
 - [Tokenomist](https://tradejs.dev/marketplace/tokenomist) tracks scheduled cliff unlocks for ARB and OP.
 - [Trading Economics](https://tradejs.dev/marketplace/trading-economics) compares US economic releases with earlier forecasts.
+- [CryptoHFTData](https://tradejs.dev/marketplace/cryptohftdata) reads Bybit USDT open interest, trades, liquidations, mark prices and rolling ticker statistics from hourly files. Register `@tradejs/plugin-cryptohftdata` in `dataProviders` to inspect closed 15-minute observations.
 - [Tardis](https://tradejs.dev/marketplace/tardis) replays Bybit order books and trades for execution diagnostics.
 - [AssetFeed](https://tradejs.dev/marketplace/assetfeed) tracks Bitcoin mentions and sentiment. Install [`@tradejs/plugin-assetfeed`](https://www.npmjs.com/package/@tradejs/plugin-assetfeed) from npm.
 - [Glassnode](https://tradejs.dev/marketplace/glassnode) tracks historical changes in BTC exchange balances.
