@@ -5,6 +5,7 @@ import { Analytics } from '@vercel/analytics/next';
 import { siteConfig } from '@/lib/site-config';
 import { YANDEX_METRIKA_COUNTER_ID } from '@/lib/yandex-metrika';
 import { LocaleProvider } from '@/components/tradejs/locale-provider';
+import { GoalLinks } from '@/components/tradejs/goal-links';
 import './globals.css';
 
 const _manrope = Manrope({
@@ -163,7 +164,10 @@ export default function RootLayout({
             />
           </div>
         </noscript>
-        <LocaleProvider>{children}</LocaleProvider>
+        <LocaleProvider>
+          <GoalLinks />
+          {children}
+        </LocaleProvider>
         {process.env.VERCEL === '1' && <Analytics />}
       </body>
     </html>

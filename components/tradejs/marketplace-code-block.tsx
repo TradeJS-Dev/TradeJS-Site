@@ -2,6 +2,7 @@
 
 import { useState, type ReactNode } from 'react';
 import { Check, Code2, Copy, Terminal } from 'lucide-react';
+import { reachYandexMetrikaGoal } from '@/lib/yandex-metrika';
 import { useLocale } from './locale-provider';
 
 const copy = {
@@ -14,8 +15,10 @@ export function MarketplaceCodeBlock({
   code,
   children,
   kind = 'code',
+  packageName,
 }: {
   title?: string;
+  packageName?: string;
   code: string;
   children?: ReactNode;
   kind?: 'code' | 'install' | 'config';
@@ -29,6 +32,9 @@ export function MarketplaceCodeBlock({
     try {
       await navigator.clipboard.writeText(code);
       setStatus('copied');
+      if (kind === 'install' && packageName?.startsWith('@tradejs/plugin-')) {
+        reachYandexMetrikaGoal('copy_plugin_install', { packageName, locale });
+      }
     } catch {
       setStatus('failed');
     }

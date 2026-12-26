@@ -1,6 +1,7 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { reachYandexMetrikaGoal } from '@/lib/yandex-metrika';
 import { ArrowDownToLine, ChevronDown } from 'lucide-react';
 import type { CSSProperties } from 'react';
 import { MarketplaceCodeBlock } from './marketplace-code-block';
@@ -152,6 +153,21 @@ export function MarketplaceBacktest({ slug, report }: { slug: string; report: Ma
   const labels = copy[locale];
   const [selected, setSelected] = useState(() => Math.max(0, report.trades.findIndex(({ reason }) => reason.startsWith('CLOSE_'))));
   const [event, setEvent] = useState<'entry' | 'exit'>(report.averages ? 'entry' : 'exit');
+  const chart = useRef<HTMLDivElement>(null);
+  const reported = useRef(false);
+
+  useEffect(() => {
+    if (reported.current || !chart.current || typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry || !entry.isIntersecting || entry.intersectionRatio < 0.25 || reported.current) return;
+      reported.current = true;
+      observer.disconnect();
+      reachYandexMetrikaGoal('open_backtest', { component: slug, format: 'embedded', locale });
+    }, { threshold: 0.25 });
+    observer.observe(chart.current);
+    return () => observer.disconnect();
+  }, [slug, locale]);
+
   const trade = report.trades[selected];
   const candleSize = Number(report.interval) * 60_000;
   const candles = report.candles.filter(([time]) => time >= trade.signalAt - 8 * candleSize && time <= trade.exitAt + 8 * candleSize);
@@ -179,7 +195,7 @@ export function MarketplaceBacktest({ slug, report }: { slug: string; report: Ma
     <section id="backtest-report" className="marketplace-backtest" aria-labelledby="backtest-report-title">
       <h2 id="backtest-report-title">{labels.heading}</h2>
       <p>{labels.intro}</p>
-      <div className="marketplace-trade-replay">
+      <div ref={chart} className="marketplace-trade-replay">
         <label className="marketplace-trade-selector">
           <span>{labels.select}</span>
           <select value={selected} onChange={(change) => {

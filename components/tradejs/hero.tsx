@@ -50,7 +50,7 @@ export function Hero() {
                 aria-label={copied ? t.hero.copied : t.hero.copyCommand}
                 onClick={async () => {
                   await navigator.clipboard.writeText(BOOTSTRAP_COMMAND);
-                  reachYandexMetrikaGoal('copy_npx', { placement: 'hero' });
+                  reachYandexMetrikaGoal('copy_npx', { placement: 'hero', locale });
                   setCopied(true);
                 }}
               >

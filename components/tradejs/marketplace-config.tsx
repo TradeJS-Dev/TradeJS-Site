@@ -47,7 +47,7 @@ export function MarketplaceConfig({ item, published }: { item: CatalogItem; publ
           <p className="mb-2 text-sm text-muted-foreground">
             {(item.id === 'predictasiax' ? indicatorHelp : installHelp)[locale]}
           </p>
-          <MarketplaceCodeBlock title="npm" code={installCommand(item)} kind="install" />
+          <MarketplaceCodeBlock title="npm" code={installCommand(item)} kind="install" packageName={item.packageName} />
         </div>
       )}
       <MarketplaceCodeBlock title={item.viewer ? 'Terminal' : 'tradejs.config.ts'} code={item.config} kind={item.viewer ? 'code' : 'config'} />
