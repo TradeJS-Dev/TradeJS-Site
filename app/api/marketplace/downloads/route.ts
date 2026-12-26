@@ -1,7 +1,7 @@
 import published from '@/content/marketplace/npm-packages.json';
 import type { NpmDownloadCount, NpmDownloadCounts } from '@/lib/marketplace-packages';
+import { getPlugins } from '@/lib/marketplace-plugins';
 
-const packages = Object.keys(published);
 const datePattern = /^\d{4}-\d{2}-\d{2}$/;
 
 async function fetchCount(packageName: string): Promise<NpmDownloadCount | null> {
@@ -19,6 +19,7 @@ async function fetchCount(packageName: string): Promise<NpmDownloadCount | null>
 }
 
 export async function GET(request: Request) {
+  const packages = [...Object.keys(published), ...(await getPlugins()).map(p => p.packageName)];
   const selected = new URL(request.url).searchParams.get('package');
   if (selected !== null && !packages.includes(selected)) {
     return Response.json({}, { status: 404 });

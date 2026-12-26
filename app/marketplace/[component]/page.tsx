@@ -26,12 +26,15 @@ import { MarketplaceConfigurationKeys } from '@/components/tradejs/marketplace-c
 import { MarketplaceCodeBlock } from '@/components/tradejs/marketplace-code-block';
 import { exitExamples } from '@/lib/marketplace-exits';
 import { absoluteUrl } from '@/lib/site-config';
+import { bundledPlugins, getPlugins, pluginItem } from '@/lib/marketplace-plugins';
+import type { PluginRelease } from '@/lib/plugin-registry';
 import '../marketplace.css';
 import './detail.css';
 
 type PageProps = { params: Promise<{ component: string }> };
 
-export const dynamicParams = false;
+export const dynamicParams = true;
+export const revalidate = 3600;
 
 function prepareReport(report: typeof maBacktest | typeof signalsBacktest): MarketplaceBacktestReport {
   if ('averages' in report && report.averages.length !== report.candles.length) {
@@ -53,18 +56,20 @@ const backtests = new Map([
 ]);
 
 export function generateStaticParams() {
-  return catalog.map(({ id }) => ({ component: id }));
+  return [...catalog, ...bundledPlugins].map(({ id }) => ({ component: id }));
 }
 
 async function getItem(params: PageProps['params']) {
   const { component } = await params;
   const item = catalog.find(({ id }) => id === component);
-  if (!item) notFound();
-  return item;
+  if (item) return { item };
+  const plugin = (await getPlugins()).find(({ id }) => id === component);
+  if (!plugin) notFound();
+  return { item: pluginItem(plugin), plugin };
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
-  const item = await getItem(params);
+  const { item } = await getItem(params);
   const canonical = componentPath(item);
   const description = item.description.en;
   return {
@@ -163,16 +168,41 @@ async function readArticle(item: CatalogItem, locale: Locale, strategyDefaults?:
   });
 }
 
+function pluginArticle({ card, metadata, id }: PluginRelease, locale: Locale) {
+  const ru = locale === 'ru';
+  return <>
+    <p>{card.detail[locale]}</p>
+    <h2 id="configuration-table">{ru ? 'Как использовать' : 'Usage'}</h2>
+    <p>{card.instructions[locale]}</p>
+    {id === 'lightweight-charts' && <>
+      <p><a href="/marketplace/reports/lightweight-charts.html">
+        {ru ? 'Открыть график с 18 сделками BTCUSDT' : 'Explore 18 BTCUSDT trades on the chart'}
+      </a></p>
+      <p><a href="/marketplace/reports/trading-signals.json" download="trading-signals.json">
+        {ru ? 'Скачать отчёт Trading Signals' : 'Download the Trading Signals report'} (JSON)
+      </a></p>
+    </>}
+    {card.kind !== 'viewer' && <MarketplaceCodeBlock code={card.example} title="Terminal" />}
+    <h2>{ru ? 'Ограничения' : 'Limitations'}</h2>
+    <p>{card.limit[locale]}</p>
+    <a href={`${metadata.source}/blob/v${metadata.version}/${ru ? 'README.ru.md' : 'README.md'}`}>
+      {ru ? 'Подробная инструкция на GitHub' : 'Full instructions on GitHub'}
+    </a>
+  </>;
+}
+
 export default async function MarketplaceComponent({ params }: PageProps) {
-  const item = await getItem(params);
-  const strategyDefaults = (defaults as Record<string, StrategyDefaults>)[item.name];
-  const [en, ru] = await Promise.all([readArticle(item, 'en', strategyDefaults), readArticle(item, 'ru', strategyDefaults)]);
+  const { item, plugin } = await getItem(params);
+  const strategyDefaults = plugin ? undefined : (defaults as Record<string, StrategyDefaults>)[item.name];
+  const [en, ru] = plugin
+    ? [pluginArticle(plugin, 'en'), pluginArticle(plugin, 'ru')]
+    : await Promise.all([readArticle(item, 'en', strategyDefaults), readArticle(item, 'ru', strategyDefaults)]);
   return <MarketplaceDetail
     item={item}
     articles={{ en, ru }}
     defaults={strategyDefaults}
     backtest={backtests.get(item.id)}
-    metadata={(packages as Record<string, MarketplacePackage>)[item.packageName]}
+    metadata={plugin?.metadata ?? (packages as Record<string, MarketplacePackage>)[item.packageName]}
     exitExample={exitExamples[item.id]}
   />;
 }

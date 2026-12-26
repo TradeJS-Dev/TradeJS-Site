@@ -1,8 +1,12 @@
 import type { MetadataRoute } from 'next';
 import { catalog, componentPath } from '@/lib/marketplace';
 import { absoluteUrl, siteConfig } from '@/lib/site-config';
+import { getPlugins } from '@/lib/marketplace-plugins';
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export const revalidate = 3600;
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const plugins = await getPlugins();
   return [
     {
       url: siteConfig.url,
@@ -15,7 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly',
       priority: 0.8,
     },
-    ...catalog.map((item) => ({
+    ...[...catalog, ...plugins].map((item) => ({
       url: absoluteUrl(componentPath(item)),
       changeFrequency: 'monthly' as const,
     })),

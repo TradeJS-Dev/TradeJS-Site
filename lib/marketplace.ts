@@ -19,11 +19,13 @@ export type CatalogItem = {
   packageName: string;
   repository?: string;
   config: string;
+  version?: string;
+  viewer?: boolean;
   base?: boolean;
 };
 
 const coreImport = "import { defineConfig } from '@tradejs/core/config';";
-const moduleConfig = (field: string, packageName: string) =>
+export const moduleConfig = (field: string, packageName: string) =>
   `${coreImport}
 
 export default defineConfig({
@@ -197,7 +199,8 @@ const installPackages: Record<string, string[]> = {
   ],
 };
 
-export function installCommand(item: Pick<CatalogItem, 'id' | 'packageName'>) {
+export function installCommand(item: Pick<CatalogItem, 'id' | 'packageName' | 'version'>) {
+  if (item.version) return `npm install --save-exact ${item.packageName}@${item.version}`;
   const packages = installPackages[item.id] ?? [item.packageName];
   return `npm install --save-exact ${packages.join(' \\\n  ')}`;
 }

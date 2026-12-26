@@ -30,6 +30,14 @@ container image without owning production server access.
 - Do not reintroduce `@tradejs/strategies`; built-in strategies are independent
   packages, with TrendLine and ReverseTrendLine as the single grouped exception.
 
+## Marketplace plugin releases
+
+- Keep each plugin in a separate public `TradeJS-Dev/TradeJS-Plugin-<Name>` repository with an English description, Marketplace homepage, both README files and automated npm releases. Keep the slug identical across the repository suffix (case insensitive), `@tradejs/plugin-<slug>` and Marketplace URL.
+- The server discovers stable public npm releases and checks the bilingual `tradejsMarketplace` object against the corresponding public GitHub tag. See `lib/plugin-registry.ts` for the supported fields and kinds. Treat package text as plain text. Never install packages or execute examples on the website.
+- Keep existing custom pages, including backtests, ahead of automatic listings. Run `yarn snapshot:plugins` to refresh the offline fallback, review the diff, run `yarn checks` and verify both languages and the sitemap. New plugins can appear at runtime without a site deployment.
+
+The static Lightweight Charts demo uses the public Trading Signals report only. Regenerate it with the verified plugin CLI (`tradejs-replay-chart trading-signals.json lightweight-charts.html`) in a clean consumer, retain the MIT license comment and embedded TradingView attribution, and test the result in a browser before copying it into `public/marketplace/reports`.
+
 ## Build Rules
 
 - Use `npm install` for the standalone install flow and `yarn checks` for the

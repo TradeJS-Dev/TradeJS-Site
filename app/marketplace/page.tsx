@@ -2,7 +2,10 @@ import type { Metadata } from 'next';
 import { Marketplace } from '@/components/tradejs/marketplace';
 import packages from '@/content/marketplace/npm-packages.json';
 import { absoluteUrl } from '@/lib/site-config';
+import { getPlugins, pluginItem } from '@/lib/marketplace-plugins';
 import './marketplace.css';
+
+export const revalidate = 3600;
 
 const title = 'Marketplace';
 const description = 'Find trading strategies, exchange adapters, data providers, and other plugins for your TradeJS project.';
@@ -15,6 +18,7 @@ export const metadata: Metadata = {
   twitter: { title: 'TradeJS Marketplace', description },
 };
 
-export default function MarketplacePage() {
-  return <Marketplace publishedPackages={Object.keys(packages)} />;
+export default async function MarketplacePage() {
+  const plugins = (await getPlugins()).map(pluginItem);
+  return <Marketplace plugins={plugins} publishedPackages={[...Object.keys(packages), ...plugins.map(p => p.packageName)]} />;
 }

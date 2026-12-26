@@ -14,6 +14,10 @@ The fastest local setup is `npx create-tradejs`. It scaffolds a standalone proje
 - Strategies available from source include [ImpulseFade](https://tradejs.dev/marketplace/impulse-fade), [IntradayNoiseBreakout](https://tradejs.dev/marketplace/intraday-noise-breakout), [SessionAgent](https://tradejs.dev/marketplace/session-agent) and [SweepFvgReversal](https://tradejs.dev/marketplace/sweep-fvg-reversal).
 - Install [AssetFeed](https://tradejs.dev/marketplace/assetfeed), [DefiLlama](https://tradejs.dev/marketplace/defillama) and [Polymarket](https://tradejs.dev/marketplace/polymarket) from npm and register each package in `dataProviders`.
 - [Data provider plugins](https://tradejs.dev/marketplace#plugins) cover DeFi liquidity, token unlocks, economic releases, execution replay, sentiment, exchange balances, ETF flows, and prediction markets. Each page links to the provider's source and setup instructions.
+- [Indicator TS](https://tradejs.dev/marketplace/indicatorts) plots Williams %R over 14 candles in a separate TradeJS pane.
+- [CCXT](https://tradejs.dev/marketplace/ccxt) reads closed BTC-USDT-SWAP candles from OKX without exchange credentials.
+- [Pyth Hermes](https://tradejs.dev/marketplace/pyth-hermes) reads current BTC/USD observations using a server-side Pyth API key.
+- [Lightweight Charts](https://tradejs.dev/marketplace/lightweight-charts) turns a TradeJS report into a local HTML replay, including partial exits. [Open the BTCUSDT example](https://tradejs.dev/marketplace/reports/lightweight-charts.html).
 - [Trading Signals](https://tradejs.dev/marketplace/trading-signals) plots SMA(9) and SMA(21) with `@tradejs/plugin-trading-signals`. The optional `/example` export includes a backtest-only strategy with a [BTCUSDT trade replay](https://tradejs.dev/marketplace/trading-signals#backtest-report).
 - [CryptoHFTData](https://tradejs.dev/marketplace/cryptohftdata) provides historical Bybit USDT open interest, trades, liquidations, funding rates and ticker data.
 - [PredictAsiaX](https://tradejs.dev/marketplace/predictasiax) archives outcome quotes. The indicator and strategy integration use plugin 0.1.2 and TradeJS with `indicatorInputs`.

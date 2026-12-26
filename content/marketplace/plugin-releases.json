@@ -1,0 +1,169 @@
+[
+  {
+    "id": "ccxt",
+    "packageName": "@tradejs/plugin-ccxt",
+    "card": {
+      "kind": "connectors",
+      "name": "CCXT",
+      "limit": {
+        "en": "This release supports BTC-USDT-SWAP at 1, 3, 5, 15, 30 and 60 minutes only. Use explicit symbols. It does not expose account data, an exchange-wide ticker feed or trading.",
+        "ru": "Версия поддерживает только BTC-USDT-SWAP и интервалы 1, 3, 5, 15, 30 и 60 минут. Указывайте тикер явно. Нет доступа к счёту, общему списку котировок биржи и торговле."
+      },
+      "detail": {
+        "en": "Register the read-only CCXTOKX connector and select ccxtokx. The connector uses the OKX public candle endpoint through CCXT. It keeps only confirmed candles, sorts and deduplicates results and rejects gaps. The base volume is in BTC and turnover is in USDT.",
+        "ru": "Зарегистрируйте коннектор CCXTOKX и выберите ccxtokx. Через CCXT он получает публичные свечи OKX, оставляет подтверждённые, упорядочивает по времени, убирает повторы и сообщает о пропусках. Объём указан в BTC, оборот — в USDT."
+      },
+      "example": "node --input-type=module <<'JS'\nimport { connectorEntries } from '@tradejs/plugin-ccxt';\nconst okx = await connectorEntries[0].creator({userName: 'demo'});\nconst end = Math.floor(Date.now() / 60000) * 60000 - 60000;\nconsole.table(await okx.kline({symbol: 'BTCUSDT', interval: '1', start: end - 300000, end}));\nJS",
+      "summary": {
+        "en": "Read closed BTCUSDT perpetual candles from OKX through CCXT in TradeJS.",
+        "ru": "Загружает через CCXT закрытые свечи бессрочного контракта BTCUSDT с OKX."
+      },
+      "instructions": {
+        "en": "Read five closed one-minute bars from OKX with no exchange account. Times are UTC milliseconds. The end boundary excludes any candle still open at that time.",
+        "ru": "Загрузите пять закрытых минутных свечей OKX без ключей биржи. Время указано в миллисекундах UTC. Свеча, которая ещё не закрылась к концу интервала, исключается."
+      }
+    },
+    "metadata": {
+      "version": "0.1.1",
+      "latest": "0.1.1",
+      "source": "https://github.com/TradeJS-Dev/TradeJS-Plugin-CCXT",
+      "node": "24.x",
+      "peerRanges": {
+        "@tradejs/core": "^3.1.30",
+        "@tradejs/types": "^3.1.30"
+      },
+      "releases": [
+        {
+          "version": "0.1.1",
+          "date": "2026-12-26",
+          "commit": "061216d60837c187433ba797b32fcc8a2b101858"
+        }
+      ]
+    }
+  },
+  {
+    "id": "indicatorts",
+    "packageName": "@tradejs/plugin-indicatorts",
+    "card": {
+      "kind": "indicators",
+      "name": "Indicator TS",
+      "limit": {
+        "en": "The lines at −20 and −80 are visual references. This indicator never submits orders. The caller supplies candles in chronological order.",
+        "ru": "Линии −20 и −80 служат ориентирами. Индикатор не выставляет заявки. Передавайте свечи в хронологическом порядке."
+      },
+      "detail": {
+        "en": "The first point appears on the 14th candle. Each value uses only the last 14 highs, lows and closes. A flat window produces −50, the library’s neutral value.",
+        "ru": "Первая точка появляется на 14-й свече. Для каждой точки используются только максимумы, минимумы и цены закрытия последних 14 свечей. При постоянной цене библиотека возвращает −50."
+      },
+      "example": "node --input-type=module <<'JS'\nimport { williamsR } from '@tradejs/plugin-indicatorts';\nconst bars = Array.from({length: 14}, () => ({high: 120, low: 100, close: 115}));\nconsole.log(williamsR(bars));\nJS",
+      "summary": {
+        "en": "Plot the 14-bar Williams %R oscillator on TradeJS charts with Indicator TS.",
+        "ru": "Выводит осциллятор Williams %R за 14 свечей в отдельной области графика TradeJS."
+      },
+      "instructions": {
+        "en": "Enable Indicator TS · Williams %R (14) in the chart menu. This standalone check prints −25.",
+        "ru": "В меню графика включите Indicator TS · Williams %R (14). Этот пример выводит −25."
+      }
+    },
+    "metadata": {
+      "version": "0.1.1",
+      "latest": "0.1.1",
+      "source": "https://github.com/TradeJS-Dev/TradeJS-Plugin-IndicatorTS",
+      "node": "24.x",
+      "peerRanges": {
+        "@tradejs/core": "^3.1.30",
+        "@tradejs/types": "^3.1.30"
+      },
+      "releases": [
+        {
+          "version": "0.1.1",
+          "date": "2026-12-26",
+          "commit": "f19e64824d1b475c68d90cb72e292439929fbb9e"
+        }
+      ]
+    }
+  },
+  {
+    "id": "lightweight-charts",
+    "packageName": "@tradejs/plugin-lightweight-charts",
+    "card": {
+      "kind": "viewer",
+      "name": "Lightweight Charts",
+      "limit": {
+        "en": "This standalone viewer accepts a TradeJS Marketplace report or a single-symbol JSON file with interval in minutes, candles and orders. Keep the report private if it contains personal trades. TradingView Lightweight Charts™ © 2025 TradingView, Inc.",
+        "ru": "Отдельный просмотрщик принимает отчёт TradeJS Marketplace или JSON для одного инструмента с полями interval в минутах, candles и orders. Храните отчёты с личными сделками локально. TradingView Lightweight Charts™ © 2025 TradingView, Inc."
+      },
+      "detail": {
+        "en": "Generate a local HTML file with TradingView Lightweight Charts™. Switch between individual fills and one marker per candle. Keyboard navigation preserves the original millisecond timestamps, including multiple exits on one bar.",
+        "ru": "Создайте локальный HTML-файл с TradingView Lightweight Charts™. Переключайтесь между отдельными исполнениями и одной меткой на свечу. При переходе между сделками с клавиатуры сохраняется исходное время с точностью до миллисекунд."
+      },
+      "example": "curl -fLSs https://tradejs.dev/marketplace/reports/trading-signals.json -o trading-signals.json\nnpx tradejs-replay-chart trading-signals.json replay.html",
+      "summary": {
+        "en": "Replay TradeJS fills on a separate Lightweight Charts candlestick chart, including partial exits on the same candle.",
+        "ru": "Показывает сделки TradeJS на отдельном графике Lightweight Charts, включая частичные выходы на одной свече."
+      },
+      "instructions": {
+        "en": "Save the Trading Signals report as trading-signals.json. Open the generated replay.html in your browser. Use the arrow keys to inspect fills and the mouse wheel to zoom.",
+        "ru": "Сохраните отчёт Trading Signals под именем trading-signals.json. Откройте полученный replay.html в браузере. Стрелки переключают исполнения, колесо мыши меняет масштаб."
+      }
+    },
+    "metadata": {
+      "version": "0.1.1",
+      "latest": "0.1.1",
+      "source": "https://github.com/TradeJS-Dev/TradeJS-Plugin-Lightweight-Charts",
+      "node": "24.x",
+      "peerRanges": {
+        "@tradejs/types": "^3.1.30"
+      },
+      "releases": [
+        {
+          "version": "0.1.1",
+          "date": "2026-12-26",
+          "commit": "eaa572f45122fd3f14a543e78e08f765f3402836"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pyth-hermes",
+    "packageName": "@tradejs/plugin-pyth-hermes",
+    "card": {
+      "kind": "dataProviders",
+      "name": "Pyth Hermes",
+      "limit": {
+        "en": "The quote unit is USD. The source supplies a snapshot only, with no historical backfill or order placement. A Pyth API key with feed access is required for network requests.",
+        "ru": "Единица котировки — USD. Источник возвращает только текущий снимок. Загрузка истории и отправка заявок не поддерживаются. Для сетевых запросов нужен ключ API Pyth с правом чтения потока."
+      },
+      "detail": {
+        "en": "The read-only pyth-hermes.btcUsd dataset records the latest BTC/USD tick. A price published at second 10 and received at second 13 stays hidden at second 12. Observations older than 60 seconds are stale. Use a TradeJS build with dataProviders, tested on 3.1.31-beta.365 and later in the same beta line.",
+        "ru": "Набор pyth-hermes.btcUsd хранит последнее наблюдение BTC/USD. Цена, опубликованная на 10-й секунде и полученная на 13-й, ещё недоступна на 12-й. Через 60 секунд после публикации цена устаревает. Нужен TradeJS с поддержкой dataProviders, начиная с 3.1.31-beta.365."
+      },
+      "example": "node --input-type=module <<'JS'\nimport { priceAt } from '@tradejs/plugin-pyth-hermes';\nconst tick = { publishedAt: 10000, receivedAt: 13000, priceUsd: 50000, confidenceUsd: 2 };\nconsole.log(priceAt([tick], 12000)); // null\nconsole.log(priceAt([tick], 13000)?.priceUsd); // 50000\nJS",
+      "summary": {
+        "en": "Observe Pyth BTC/USD prices and confidence intervals in TradeJS with publication and receipt times.",
+        "ru": "Показывает цену BTC в долларах и доверительный интервал Pyth с учётом времени публикации и получения данных."
+      },
+      "instructions": {
+        "en": "This offline example checks a delayed observation. For live reads set TRADEJS_DATA_PYTH_API_KEY on the server. Use the Pyth account menu under API keys → New API key. The helper fetchLatest() uses the Hermes client. In TradeJS use data:sync with subject global, dataset pyth-hermes.btcUsd and a current time range.",
+        "ru": "Пример проверяет задержку без сети. Для запроса цен задайте на сервере TRADEJS_DATA_PYTH_API_KEY. В меню аккаунта Pyth выберите API keys → New API key. Функция fetchLatest() использует клиент Hermes. Для TradeJS используйте data:sync с параметрами --subjects global --dataset pyth-hermes.btcUsd и текущим интервалом времени."
+      }
+    },
+    "metadata": {
+      "version": "0.1.1",
+      "latest": "0.1.1",
+      "source": "https://github.com/TradeJS-Dev/TradeJS-Plugin-Pyth-Hermes",
+      "node": "24.x",
+      "peerRanges": {
+        "@tradejs/core": "^3.1.31-beta.365",
+        "@tradejs/types": "^3.1.31-beta.365"
+      },
+      "releases": [
+        {
+          "version": "0.1.1",
+          "date": "2026-12-26",
+          "commit": "9308c6ed6f4b11d4579390d537350031d2d4b522"
+        }
+      ]
+    }
+  }
+]

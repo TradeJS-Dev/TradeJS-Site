@@ -81,7 +81,9 @@ export function MarketplaceDetail({
                 <h1>{item.name}</h1>
                 <p className="marketplace-detail-description">{item.description[locale]}</p>
                 <a className="marketplace-detail-jump" href="#configuration-table">
-                  {locale === 'ru' ? 'Ключи конфигурации' : 'Configuration keys'}
+                  {item.version
+                    ? (locale === 'ru' ? 'Как использовать' : 'Usage')
+                    : (locale === 'ru' ? 'Ключи конфигурации' : 'Configuration keys')}
                 </a>
                 {exitExample && <a className="marketplace-detail-jump" href="#exit-example">
                   {exitLink}
@@ -110,8 +112,8 @@ export function MarketplaceDetail({
           </article>
           <div className="marketplace-detail-sidebar">
             <aside id="connect" className="marketplace-setup" aria-labelledby="connect-title">
-              <h2 id="connect-title">{labels.setupTitle}</h2>
-              <p>{item.base ? labels.included : labels.setupHelp}</p>
+              <h2 id="connect-title">{item.viewer ? (locale === 'ru' ? 'Установка и запуск' : 'Install and run') : labels.setupTitle}</h2>
+              {!item.viewer && <p>{item.base ? labels.included : labels.setupHelp}</p>}
               <MarketplaceConfig key={item.id} item={item} published={!!metadata} />
             </aside>
             {metadata && <MarketplacePackageInfo

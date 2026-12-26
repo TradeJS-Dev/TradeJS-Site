@@ -50,7 +50,7 @@ export function MarketplaceConfig({ item, published }: { item: CatalogItem; publ
           <MarketplaceCodeBlock title="npm" code={installCommand(item)} kind="install" />
         </div>
       )}
-      <MarketplaceCodeBlock title="tradejs.config.ts" code={item.config} kind="config" />
+      <MarketplaceCodeBlock title={item.viewer ? 'Terminal' : 'tradejs.config.ts'} code={item.config} kind={item.viewer ? 'code' : 'config'} />
     </div>
   );
 }

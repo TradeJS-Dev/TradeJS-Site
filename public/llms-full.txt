@@ -97,6 +97,10 @@ The [plugin catalog](https://tradejs.dev/marketplace#plugins) includes nine inde
 - [DefiLlama](https://tradejs.dev/marketplace/defillama) tracks stablecoin supply and decentralized exchange volume. Install [`@tradejs/plugin-defillama`](https://www.npmjs.com/package/@tradejs/plugin-defillama) from npm.
 - [Tokenomist](https://tradejs.dev/marketplace/tokenomist) tracks scheduled cliff unlocks for ARB and OP.
 - [Trading Economics](https://tradejs.dev/marketplace/trading-economics) compares US economic releases with earlier forecasts.
+- [Indicator TS](https://tradejs.dev/marketplace/indicatorts) plots Williams %R over 14 candles in a separate TradeJS pane.
+- [CCXT](https://tradejs.dev/marketplace/ccxt) reads closed BTC-USDT-SWAP candles from OKX without exchange credentials.
+- [Pyth Hermes](https://tradejs.dev/marketplace/pyth-hermes) reads current BTC/USD observations using a server-side Pyth API key.
+- [Lightweight Charts](https://tradejs.dev/marketplace/lightweight-charts) turns a TradeJS report into a local HTML replay, including partial exits. [Open the BTCUSDT example](https://tradejs.dev/marketplace/reports/lightweight-charts.html).
 - [Trading Signals](https://tradejs.dev/marketplace/trading-signals) plots SMA(9) and SMA(21) with `@tradejs/plugin-trading-signals`. The optional `/example` export includes a backtest-only strategy with a [BTCUSDT trade replay](https://tradejs.dev/marketplace/trading-signals#backtest-report).
 - [CryptoHFTData](https://tradejs.dev/marketplace/cryptohftdata) reads Bybit USDT open interest, trades, liquidations, mark prices and rolling ticker statistics from hourly files. Register `@tradejs/plugin-cryptohftdata` in `dataProviders` to inspect closed 15-minute observations.
 - [Tardis](https://tradejs.dev/marketplace/tardis) replays Bybit order books and trades for execution diagnostics.

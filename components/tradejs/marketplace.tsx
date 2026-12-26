@@ -174,7 +174,7 @@ function CatalogCard({ item, published, downloads }: { item: CatalogItem; publis
             <DialogHeader>
               <DialogTitle>{item.name}</DialogTitle>
               <DialogDescription>
-                {item.description[locale]} {item.base ? labels.included : labels.merge}
+                {item.description[locale]} {item.base ? labels.included : !item.viewer && labels.merge}
               </DialogDescription>
             </DialogHeader>
             <MarketplaceConfig item={item} published={published} />
@@ -188,14 +188,16 @@ function CatalogCard({ item, published, downloads }: { item: CatalogItem; publis
   );
 }
 
-export function Marketplace({ publishedPackages }: { publishedPackages: string[] }) {
+export function Marketplace({ plugins, publishedPackages }: { plugins: CatalogItem[]; publishedPackages: string[] }) {
+  const items = [...catalog, ...plugins];
+  const counts = { ...categoryCounts, plugins: categoryCounts.plugins + plugins.length };
   const { locale } = useLocale();
   const labels = copy[locale];
   const filter = useSyncExternalStore<Category>(subscribeToCategory, categoryFromHash, () => 'strategies');
   const [search, setSearch] = useState('');
   const downloads = useMarketplaceDownloads();
   const query = search.trim().toLocaleLowerCase(locale);
-  const results = catalog.filter((item) =>
+  const results = items.filter((item) =>
     item.category === filter &&
     [item.name, item.packageName, item.id, item.description[locale]].some(
       (value) => value.toLocaleLowerCase(locale).includes(query),
@@ -250,11 +252,11 @@ export function Marketplace({ publishedPackages }: { publishedPackages: string[]
                 }}>
                   <Icon size={16} aria-hidden="true" />
                   {labels[id]}
-                  <span>{categoryCounts[id]}</span>
+                  <span>{counts[id]}</span>
                 </button>
               ))}
             </div>
-            <p className="marketplace-count" role="status">{labels.results} {results.length} / {categoryCounts[filter]}</p>
+            <p className="marketplace-count" role="status">{labels.results} {results.length} / {counts[filter]}</p>
           </div>
           {results.length ? (
             <div className="marketplace-grid">
