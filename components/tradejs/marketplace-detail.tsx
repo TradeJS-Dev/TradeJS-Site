@@ -106,7 +106,7 @@ export function MarketplaceDetail({
         <div className="marketplace-container marketplace-detail-layout">
           <article className="marketplace-article" aria-label={item.name}>
             {articles[locale]}
-            {backtest && <MarketplaceBacktest report={backtest} />}
+            {backtest && <MarketplaceBacktest key={item.id} slug={item.id} report={backtest} />}
           </article>
           <div className="marketplace-detail-sidebar">
             <aside id="connect" className="marketplace-setup" aria-labelledby="connect-title">

@@ -42,6 +42,7 @@ export type MarketplaceBacktestReport = {
   candleHash: string;
   run: string;
   trades: BacktestTrade[];
+  averages?: number[][];
   candles: [timestamp: number, open: number, high: number, low: number, close: number][];
 };
 
@@ -141,19 +142,29 @@ function summarize(trades: BacktestTrade[]) {
   return { net, drawdown, wins, factor: loss ? profit / loss : null };
 }
 
-export function MarketplaceBacktest({ report }: { report: MarketplaceBacktestReport }) {
+const movingAverages = [
+  { label: 'SMA 9', color: '#38bdf8' },
+  { label: 'SMA 21', color: '#fbbf24' },
+];
+
+export function MarketplaceBacktest({ slug, report }: { slug: string; report: MarketplaceBacktestReport }) {
   const { locale } = useLocale();
   const labels = copy[locale];
   const [selected, setSelected] = useState(() => Math.max(0, report.trades.findIndex(({ reason }) => reason.startsWith('CLOSE_'))));
-  const [event, setEvent] = useState<'entry' | 'exit'>('exit');
+  const [event, setEvent] = useState<'entry' | 'exit'>(report.averages ? 'entry' : 'exit');
   const trade = report.trades[selected];
   const candleSize = Number(report.interval) * 60_000;
   const candles = report.candles.filter(([time]) => time >= trade.signalAt - 8 * candleSize && time <= trade.exitAt + 8 * candleSize);
+  const offset = report.candles.indexOf(candles[0]);
+  const averages = report.averages?.slice(offset, offset + candles.length);
+  const signalAverages = averages?.[candles.findIndex(([time]) => time === trade.signalAt)];
+  const lineValues = averages?.flat() ?? [];
   const priceFormat = new Intl.NumberFormat(locale, { maximumFractionDigits: 2, minimumFractionDigits: 2 });
   const dates = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short', timeZone: 'UTC' });
-  const minimum = Math.min(trade.stop, trade.target, ...candles.map(([, , , low]) => low));
-  const maximum = Math.max(trade.stop, trade.target, ...candles.map(([, , high]) => high));
-  const pricePosition = (price: number) => 9 + 82 * (maximum - price) / (maximum - minimum);
+  const minimum = Math.min(trade.stop, trade.target, ...lineValues, ...candles.map(([, , , low]) => low));
+  const maximum = Math.max(trade.stop, trade.target, ...lineValues, ...candles.map(([, , high]) => high));
+  const padding = averages ? 19 : 9;
+  const pricePosition = (price: number) => padding + (100 - 2 * padding) * (maximum - price) / (maximum - minimum);
   const barPosition = (index: number) => 5 + 90 * (index + 0.5) / candles.length;
   const timePosition = (time: number) => barPosition(candles.findIndex(([timestamp]) => timestamp === time));
   const reason = (name: string) => name.startsWith('STOP_') ? labels.stopReason
@@ -173,7 +184,7 @@ export function MarketplaceBacktest({ report }: { report: MarketplaceBacktestRep
           <span>{labels.select}</span>
           <select value={selected} onChange={(change) => {
             setSelected(Number(change.target.value));
-            setEvent('exit');
+            setEvent(report.averages ? 'entry' : 'exit');
           }}>
             {report.trades.map((item, index) => (
               <option value={index} key={item.entryAt}>
@@ -197,21 +208,49 @@ export function MarketplaceBacktest({ report }: { report: MarketplaceBacktestRep
               }} />
             </div>
           ))}
+          {averages && (
+            <svg className="marketplace-trade-averages" aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none">
+              {movingAverages.map(({ label, color }, line) => (
+                <polyline
+                  key={label}
+                  points={averages.map((pair, index) => `${barPosition(index)},${pricePosition(pair[line])}`).join(' ')}
+                  stroke={color} fill="none" strokeWidth="2" strokeLinejoin="round" vectorEffect="non-scaling-stroke"
+                />
+              ))}
+            </svg>
+          )}
           <span aria-hidden="true" className="marketplace-trade-guide" data-guide="stop" style={{ top: `${pricePosition(trade.stop)}%` }} />
           <span aria-hidden="true" className="marketplace-trade-guide" data-guide="target" style={{ top: `${pricePosition(trade.target)}%` }} />
-          {(['entry', 'exit'] as const).map((stage) => (
-            <button
-              key={stage}
-              type="button"
-              aria-pressed={event === stage}
-              style={{ left: `${timePosition(stage === 'entry' ? trade.entryAt : trade.exitAt)}%`, top: `${pricePosition(trade[stage])}%` }}
-              onClick={() => setEvent(stage)}
-            >
-              {labels[stage]}
-            </button>
-          ))}
+          {(['entry', 'exit'] as const).map((stage) => {
+            const left = `${timePosition(stage === 'entry' ? trade.entryAt : trade.exitAt)}%`;
+            const top = pricePosition(trade[stage]);
+            const above = stage === 'entry' ? trade.entry >= trade.exit : trade.exit > trade.entry;
+            const buttonPosition = averages
+              ? { left, ...(above ? { top: '0.5rem' } : { bottom: '0.5rem' }) }
+              : { left, top: `${top}%` };
+            return (
+              <div key={stage} className={averages ? 'marketplace-trade-marker' : undefined}>
+                {averages && (
+                  <span
+                    aria-hidden="true"
+                    data-above={above}
+                    style={{ left, ...(above ? { bottom: `${100 - top}%` } : { top: `${top}%` }) }}
+                  />
+                )}
+                <button
+                  type="button"
+                  aria-pressed={event === stage}
+                  style={buttonPosition}
+                  onClick={() => setEvent(stage)}
+                >
+                  {labels[stage]}
+                </button>
+              </div>
+            );
+          })}
         </div>
         <div className="marketplace-trade-legend">
+          {averages && movingAverages.map(({ label, color }) => <span key={label} style={{ color }}>{label}</span>)}
           <span data-guide="stop">{labels.stop} {priceFormat.format(trade.stop)}</span>
           <span data-guide="target">{labels.target} {priceFormat.format(trade.target)}</span>
         </div>
@@ -220,6 +259,9 @@ export function MarketplaceBacktest({ report }: { report: MarketplaceBacktestRep
           <p>{note}</p>
           <dl>
             {event === 'entry' && <div><dt>{labels.signal}</dt><dd>{dates.format(trade.signalAt)} UTC</dd></div>}
+            {event === 'entry' && signalAverages && movingAverages.map(({ label }, line) => (
+              <div key={label}><dt>{label}</dt><dd>{priceFormat.format(signalAverages[line])}</dd></div>
+            ))}
             <div><dt>{labels.fill}</dt><dd>{dates.format(event === 'entry' ? trade.entryAt : trade.exitAt)} UTC</dd></div>
             <div><dt>{report.symbol}</dt><dd>{priceFormat.format(trade[event])} USDT</dd></div>
             {event === 'exit' && <div><dt>{labels.pnl}</dt><dd>{priceFormat.format(trade.net)} USDT</dd></div>}
@@ -260,7 +302,7 @@ export function MarketplaceBacktest({ report }: { report: MarketplaceBacktestRep
           <p><code>{report.run}</code></p>
           <MarketplaceCodeBlock code={seed} />
           <MarketplaceCodeBlock code={command} />
-          <a href="/marketplace/reports/ma-strategy.json" download className="inline-flex items-center gap-2">
+          <a href={`/marketplace/reports/${slug}.json`} download className="inline-flex items-center gap-2">
             <ArrowDownToLine size={16} aria-hidden="true" /> {labels.download}
           </a>
         </div>

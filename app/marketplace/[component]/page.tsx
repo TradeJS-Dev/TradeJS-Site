@@ -16,6 +16,7 @@ import type { StrategySlug } from '@/components/tradejs/marketplace-signal-chart
 import type { Locale } from '@/lib/i18n';
 import { catalog, componentPath, type CatalogItem } from '@/lib/marketplace';
 import maBacktest from '@/public/marketplace/reports/ma-strategy.json';
+import signalsBacktest from '@/public/marketplace/reports/trading-signals.json';
 import type { MarketplaceBacktestReport } from '@/components/tradejs/marketplace-backtest';
 import packages from '@/content/marketplace/npm-packages.json';
 import type { MarketplacePackage } from '@/lib/marketplace-packages';
@@ -32,14 +33,24 @@ type PageProps = { params: Promise<{ component: string }> };
 
 export const dynamicParams = false;
 
-const maBacktestReport: MarketplaceBacktestReport = {
-  ...maBacktest,
-  candles: maBacktest.candles.map(([time, open, high, low, close]) => [time, open, high, low, close]),
-  trades: maBacktest.trades.map(({ side, ...trade }) => {
-    if (side !== 'LONG' && side !== 'SHORT') throw new Error(`Unexpected backtest side: ${side}`);
-    return { ...trade, side };
-  }),
-};
+function prepareReport(report: typeof maBacktest | typeof signalsBacktest): MarketplaceBacktestReport {
+  if ('averages' in report && report.averages.length !== report.candles.length) {
+    throw new Error('Expected one moving average pair per candle');
+  }
+  return {
+    ...report,
+    candles: report.candles.map(([time, open, high, low, close]) => [time, open, high, low, close]),
+    trades: report.trades.map(({ side, ...trade }) => {
+      if (side !== 'LONG' && side !== 'SHORT') throw new Error(`Unexpected backtest side: ${side}`);
+      return { ...trade, side };
+    }),
+  };
+}
+
+const backtests = new Map([
+  ['ma-strategy', prepareReport(maBacktest)],
+  ['trading-signals', prepareReport(signalsBacktest)],
+]);
 
 export function generateStaticParams() {
   return catalog.map(({ id }) => ({ component: id }));
@@ -160,7 +171,7 @@ export default async function MarketplaceComponent({ params }: PageProps) {
     item={item}
     articles={{ en, ru }}
     defaults={strategyDefaults}
-    backtest={item.id === 'ma-strategy' ? maBacktestReport : undefined}
+    backtest={backtests.get(item.id)}
     metadata={(packages as Record<string, MarketplacePackage>)[item.packageName]}
     exitExample={exitExamples[item.id]}
   />;

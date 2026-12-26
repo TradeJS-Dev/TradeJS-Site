@@ -442,6 +442,40 @@
   transform: translateX(-50%);
 }
 
+.marketplace-trade-averages {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.marketplace-trade-chart:has(.marketplace-trade-averages) { min-height: 16rem; }
+.marketplace-trade-chart .marketplace-trade-marker button { translate: -50% 0; }
+
+.marketplace-trade-marker > span {
+  position: absolute;
+  border-left: 1px dashed #cbd5e1;
+  pointer-events: none;
+}
+
+.marketplace-trade-marker > span[data-above='true'] { top: 2rem; }
+.marketplace-trade-marker > span[data-above='false'] { bottom: 2rem; }
+
+.marketplace-trade-marker > span::after {
+  content: '';
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  left: -5px;
+  background: #111c2d;
+  border: 2px solid #fff;
+  border-radius: 50%;
+}
+
+.marketplace-trade-marker > span[data-above='true']::after { bottom: -5px; }
+.marketplace-trade-marker > span[data-above='false']::after { top: -5px; }
+
 .marketplace-trade-guide {
   position: absolute;
   inset-inline: 0;

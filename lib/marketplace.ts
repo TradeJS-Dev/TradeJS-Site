@@ -98,6 +98,18 @@ const providerPlugins = dataProviders.map(({ id, name, en, ru }): CatalogItem =>
 const plugins: CatalogItem[] = [
   ...providerPlugins,
   {
+    id: 'trading-signals',
+    name: 'Trading Signals',
+    description: {
+      en: 'Plot SMA(9) and SMA(21) with trading-signals and replay a crossover backtest on Bybit BTCUSDT.',
+      ru: 'Добавляет на график SMA(9) и SMA(21) из trading-signals. Пример показывает сделки по пересечениям средних на контракте Bybit BTCUSDT.',
+    },
+    category: 'plugins',
+    packageName: '@tradejs/plugin-trading-signals',
+    repository: 'https://github.com/TradeJS-Dev/TradeJS-Plugin-Trading-Signals',
+    config: moduleConfig('indicators', '@tradejs/plugin-trading-signals'),
+  },
+  {
     id: 'indicators',
     name: 'Indicators',
     description: {
@@ -166,6 +178,7 @@ export default defineConfig(basePreset);`,
 export const catalog = [...strategyItems, ...connectors, ...plugins];
 
 const installPackages: Record<string, string[]> = {
+  'trading-signals': ['@tradejs/plugin-trading-signals@0.1.1'],
   predictasiax: ['@tradejs/plugin-predictasiax@0.1.2'],
   'london-breakout': ['@tradejs/strategy-london-breakout@0.0.2'],
   'trend-pullback': ['@tradejs/strategy-trend-pullback@0.1.2'],
