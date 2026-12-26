@@ -647,6 +647,17 @@ export const examples = {
       },
     ],
   },
+  'pooled-risk': {
+    closes: [64, 51, 36, 24, 23, 31, 48, 63, 54, 51, 61, 70, 65, 72, 81],
+    guides: [
+      { points: [[0, 65], [12, 65]], color: 'blue' },
+      { points: [[11, 48], [14, 48]] },
+    ],
+    markers: [
+      { bar: 11, en: 'A second cup breaks above its rim. Another contract already uses the first slot.', ru: 'Цена пробила край чашки. Первое место уже занято на другом контракте.' },
+      { bar: 12, en: 'The retest passes the entry checks. The second slot can go to the same pattern.', ru: 'Повторная проверка уровня прошла. Второе место может занять та же фигура.' },
+    ],
+  },
   'ridge-m15': {
     closes: [30, 42, 40, 36, 45, 50, 47, 41, 46, 52, 62, 66, 64, 75, 79],
     guides: [

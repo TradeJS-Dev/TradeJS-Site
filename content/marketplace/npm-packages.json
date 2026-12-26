@@ -397,14 +397,25 @@
     "source": "https://github.com/TradeJS-Dev/TradeJS-Strategy-Crab"
   },
   "@tradejs/strategy-cup-and-handle": {
-    "version": "3.0.7",
-    "latest": "3.0.7",
+    "version": "3.0.9",
+    "latest": "3.0.9",
     "node": "24.x",
     "peerRanges": {
       "@tradejs/core": "^3.0.1",
-      "@tradejs/types": "^3.0.1"
+      "@tradejs/types": "^3.0.1",
+      "@tradejs/strategy-kit": "^3.0.5"
     },
     "releases": [
+      {
+        "version": "3.0.9",
+        "date": "2026-12-26",
+        "commit": "fd3f09c7398dbe2c7c173b58571e7aefd435d7cc"
+      },
+      {
+        "version": "3.0.8",
+        "date": "2026-11-26",
+        "commit": "000976a555b2eedcb674ebcebe26bcd608ebff13"
+      },
       {
         "version": "3.0.7",
         "date": "2026-11-13",
@@ -419,16 +430,6 @@
         "version": "3.0.5",
         "date": "2026-09-08",
         "commit": "bbfda39731b15011ce215f238eb738901597dbda"
-      },
-      {
-        "version": "3.0.4",
-        "date": "2026-08-25",
-        "commit": "0dfa7766958119bdd0c4454adf786eb7601c31e3"
-      },
-      {
-        "version": "3.0.3",
-        "date": "2026-08-24",
-        "commit": "7e5c73b921df2ea6e64eef2f93dd60b0649bfb82"
       }
     ],
     "source": "https://github.com/TradeJS-Dev/TradeJS-Strategy-CupAndHandle"
@@ -690,14 +691,25 @@
     "source": "https://github.com/TradeJS-Dev/TradeJS-Strategy-GridClassic"
   },
   "@tradejs/strategy-head-and-shoulders": {
-    "version": "3.0.9",
-    "latest": "3.0.9",
+    "version": "3.0.11",
+    "latest": "3.0.11",
     "node": "24.x",
     "peerRanges": {
       "@tradejs/core": "^3.0.1",
-      "@tradejs/types": "^3.0.1"
+      "@tradejs/types": "^3.0.1",
+      "@tradejs/strategy-kit": "^3.0.5"
     },
     "releases": [
+      {
+        "version": "3.0.11",
+        "date": "2026-12-26",
+        "commit": "e6bfe408e3251c2910a19b2b67c765ac0b82d214"
+      },
+      {
+        "version": "3.0.10",
+        "date": "2026-11-26",
+        "commit": "8b2ec867385d193505bd76a5f47afca5335c35e4"
+      },
       {
         "version": "3.0.9",
         "date": "2026-11-17",
@@ -712,16 +724,6 @@
         "version": "3.0.7",
         "date": "2026-09-14",
         "commit": "8f5aa8c69a29222fc0ddbff5bbc38133426a4c4b"
-      },
-      {
-        "version": "3.0.6",
-        "date": "2026-09-08",
-        "commit": "31b367791d3bb6eecd855f14f609046b56c8cc7f"
-      },
-      {
-        "version": "3.0.5",
-        "date": "2026-08-27",
-        "commit": "37a6bc60639668391e75c1d14b3484cd561bec5b"
       }
     ],
     "source": "https://github.com/TradeJS-Dev/TradeJS-Strategy-HeadAndShoulders"
@@ -949,6 +951,26 @@
       }
     ],
     "source": "https://github.com/TradeJS-Dev/TradeJS-Strategy-MarketFlushReversal"
+  },
+  "@tradejs/strategy-pooled-risk": {
+    "version": "0.1.1",
+    "latest": "0.1.1",
+    "node": "24.x",
+    "peerRanges": {
+      "@tradejs/core": "^3.1.30",
+      "@tradejs/types": "^3.1.30",
+      "@tradejs/strategy-kit": "^3.0.7",
+      "@tradejs/strategy-cup-and-handle": "^3.0.8",
+      "@tradejs/strategy-head-and-shoulders": "^3.0.10"
+    },
+    "releases": [
+      {
+        "version": "0.1.1",
+        "date": "2026-12-26",
+        "commit": "4675c8ea6f317ab70631b092e95650d17abbaad9"
+      }
+    ],
+    "source": "https://github.com/TradeJS-Dev/TradeJS-Strategy-PooledRisk"
   },
   "@tradejs/strategy-range-reclaim": {
     "version": "0.1.4",

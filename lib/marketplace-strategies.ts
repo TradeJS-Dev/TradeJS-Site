@@ -166,6 +166,12 @@ export const strategies: Strategy[] = [
     ru: 'Ищет возврат в диапазон закрытого старшего интервала.',
   },
   {
+    name: 'PooledRisk',
+    slug: 'pooled-risk',
+    en: 'Shares two position slots between CupAndHandle and HeadAndShoulders across Bybit USDT perpetuals.',
+    ru: 'Даёт CupAndHandle и HeadAndShoulders два общих места для позиций по бессрочным USDT-контрактам Bybit.',
+  },
+  {
     name: 'RelativeRotation',
     slug: 'relative-rotation',
     en: 'Compares the strength of a symbol with Bitcoin.',

@@ -182,6 +182,12 @@ const installPackages: Record<string, string[]> = {
   predictasiax: ['@tradejs/plugin-predictasiax@0.1.2'],
   'london-breakout': ['@tradejs/strategy-london-breakout@0.0.2'],
   'trend-pullback': ['@tradejs/strategy-trend-pullback@0.1.2'],
+  'pooled-risk': [
+    '@tradejs/strategy-pooled-risk',
+    '@tradejs/strategy-cup-and-handle',
+    '@tradejs/strategy-head-and-shoulders',
+    '@tradejs/strategy-kit',
+  ],
   'trading-patterns': [
     '@tradejs/strategy-trading-patterns',
     '@tradejs/strategy-diamond',

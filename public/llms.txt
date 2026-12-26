@@ -9,6 +9,7 @@ The fastest local setup is `npx create-tradejs`. It scaffolds a standalone proje
 - [Run your first backtest](https://docs.tradejs.dev/getting-started/first-backtest): Shortest path from a local project to a historical strategy result.
 - [Installation](https://docs.tradejs.dev/getting-started/installation): Prerequisites and `npx create-tradejs`.
 - [TradeJS Marketplace](https://tradejs.dev/marketplace): Individual pages for strategies, exchange adapters, and plugins, with rules, examples, and `tradejs.config.ts` setup.
+- [PooledRisk](https://tradejs.dev/marketplace/pooled-risk) shares two positions between CupAndHandle and HeadAndShoulders. Install `@tradejs/strategy-pooled-risk` with both pattern packages and Strategy Kit.
 - Install [Bat](https://tradejs.dev/marketplace/bat), [FiveZero](https://tradejs.dev/marketplace/five-zero), [Shark](https://tradejs.dev/marketplace/shark) and the portfolio strategy [RidgeM15](https://tradejs.dev/marketplace/ridge-m15) from npm.
 - Strategies available from source include [ImpulseFade](https://tradejs.dev/marketplace/impulse-fade), [IntradayNoiseBreakout](https://tradejs.dev/marketplace/intraday-noise-breakout), [SessionAgent](https://tradejs.dev/marketplace/session-agent) and [SweepFvgReversal](https://tradejs.dev/marketplace/sweep-fvg-reversal).
 - Install [AssetFeed](https://tradejs.dev/marketplace/assetfeed), [DefiLlama](https://tradejs.dev/marketplace/defillama) and [Polymarket](https://tradejs.dev/marketplace/polymarket) from npm and register each package in `dataProviders`.

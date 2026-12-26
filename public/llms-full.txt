@@ -124,6 +124,7 @@ Published packages: https://www.npmjs.com/org/tradejs
 
 - Installation: https://docs.tradejs.dev/getting-started/installation
 - Marketplace for strategies, exchange adapters, and plugins: https://tradejs.dev/marketplace. Component pages cover behavior, configuration keys, and setup.
+- [PooledRisk](https://tradejs.dev/marketplace/pooled-risk) shares two positions between CupAndHandle and HeadAndShoulders. Install `@tradejs/strategy-pooled-risk` with both pattern packages and Strategy Kit.
 - Install the harmonic pattern strategies [Bat](https://tradejs.dev/marketplace/bat), [FiveZero](https://tradejs.dev/marketplace/five-zero) and [Shark](https://tradejs.dev/marketplace/shark) from npm. [RidgeM15](https://tradejs.dev/marketplace/ridge-m15) is a separate npm package that ranks signals from six strategies across a portfolio.
 - Build [ImpulseFade](https://tradejs.dev/marketplace/impulse-fade), [IntradayNoiseBreakout](https://tradejs.dev/marketplace/intraday-noise-breakout), [SessionAgent](https://tradejs.dev/marketplace/session-agent) and [SweepFvgReversal](https://tradejs.dev/marketplace/sweep-fvg-reversal) from their public source repositories. SessionAgent registers a single-symbol prototype by default. Its portfolio version requires a coordinating host.
 - Develop with an agent: https://docs.tradejs.dev/guides/develop-with-an-agent

@@ -20,6 +20,7 @@ The cup depth determines the target distance and the stop buffer. A confirmed in
 
 | Group | Keys | Purpose |
 | --- | --- | --- |
+| Strategy | `CUPHANDLE_FILTER_BTC_1H` | Skip a long if BTC fell in the last hour, or a short if it rose. An unchanged close permits either direction. Requires four preceding M15 candles and the current closed candle. |
 | Strategy | `CUPHANDLE_RIM_TOLERANCE_PCT` | Controls how different the two heights at the rim can be. |
 | Strategy | `CUPHANDLE_MIN_HANDLE_BARS` | Minimum length of the handle in candles. |
 | Strategy | `CUPHANDLE_ENTRY_MODE` | Selects the break, confirming close or retest. |

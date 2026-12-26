@@ -28,6 +28,7 @@ An entry can be skipped when the shoulders differ too much, the break is too wea
 
 | Group | Keys | Purpose |
 | --- | --- | --- |
+| Strategy | `HEADSHOULDERS_FILTER_RANGE_EDGE` | Skip longs above 90% and shorts below 10% of the previous 96 closed M15 bars’ range. Exclude the decision candle when measuring the range. |
 | Pattern | `HEADSHOULDERS_PIVOT_LOOKBACK` | Number of candles on each side used to confirm a local high or low. |
 | Pattern | `HEADSHOULDERS_SHOULDER_TOLERANCE_PCT` | Maximum difference between the shoulders, measured as a percentage of the pattern height. |
 | Pattern | `HEADSHOULDERS_MIN_HEAD_PROMINENCE_RATIO` | How far the head must stand out from each shoulder relative to the pattern height. |
