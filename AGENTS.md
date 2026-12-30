@@ -38,6 +38,14 @@ container image without owning production server access.
 
 The static Lightweight Charts demo uses the public Trading Signals report only. Regenerate it with the verified plugin CLI (`tradejs-replay-chart trading-signals.json lightweight-charts.html`) in a clean consumer, retain the MIT license comment and embedded TradingView attribution, and test the result in a browser before copying it into `public/marketplace/reports`.
 
+## Trading risks
+
+Keep `/risks`, the shared footer and risk notices in English and Russian. Mark
+simulated results alongside charts and figures, including standalone reports
+and regenerated demos. Explain that backtests cannot guarantee future returns.
+Flag real funds before live order instructions. Link to the localized guide at
+`docs.tradejs.dev/introduction/trading-risks` or its `/ru/` counterpart.
+
 ## Build Rules
 
 - Use `npm install` for the standalone install flow and `yarn checks` for the

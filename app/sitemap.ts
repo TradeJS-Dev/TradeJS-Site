@@ -15,6 +15,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       images: siteConfig.screenshots.map(absoluteUrl),
     },
     {
+      url: absoluteUrl('/risks'),
+      changeFrequency: 'yearly',
+    },
+    {
       url: absoluteUrl('/marketplace'),
       changeFrequency: 'monthly',
       priority: 0.8,

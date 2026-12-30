@@ -29,6 +29,8 @@ Each pattern sets the stop and target for its own trade. Closing one position le
 
 Specify a list of Bybit USDT perpetuals in the portfolio selection. To run alongside ordinary strategies, use a TradeJS version with separate capacity for portfolio children. For historical tests, replay all selected symbols together.
 
+These results come from simulated trades. Live execution can differ, and past results do not guarantee future returns. [Trading risks](/risks)
+
 Between 20 December 2023 and 18 December 2026, two shared slots returned 632.19 USDT after costs on 805 contracts. Reserving one slot per pattern returned 544.37 USDT. Both runs used 10 USDT of risk per entry. Drawdown including open positions rose from 77.05 to 100.99 USDT. The confidence interval for the profit difference includes zero. Other strategies on the same account may occupy a symbol first.
 
 [Compare the closed-trade charts](https://github.com/TradeJS-Dev/TradeJS-Strategy-PooledRisk/blob/main/launch-reports/pooled-risk-two-20261226.png)

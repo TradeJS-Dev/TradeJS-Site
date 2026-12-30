@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { reachYandexMetrikaGoal } from '@/lib/yandex-metrika';
 import { ArrowDownToLine, ChevronDown } from 'lucide-react';
@@ -50,7 +51,7 @@ export type MarketplaceBacktestReport = {
 const copy = {
   en: {
     heading: 'Backtest and trade replay',
-    intro: 'The chart shows actual fills from a fixed historical run. Select a trade, then select its entry or exit on the chart to inspect that event.',
+    intro: 'The chart shows simulated fills from a historical backtest. Select a trade, then select its entry or exit on the chart to inspect that event.',
     select: 'Select a closed trade',
     entry: 'Entry',
     exit: 'Exit',
@@ -74,6 +75,7 @@ const copy = {
     instructions: 'Use a TradeJS project with the versions above and Bybit candle history cached for the run and warm-up periods. Run both commands from the project folder. If the saved configuration already exists, use a new suffix in both commands.',
     download: 'Download candles and trade report',
     result: 'Closed-trade results',
+    notice: 'These trades were simulated. Live fills and costs can differ. The results do not guarantee future returns.',
     side: 'Side',
     closed: 'Trades',
     winRate: 'Win rate',
@@ -86,7 +88,7 @@ const copy = {
   },
   ru: {
     heading: 'Бэктест и разбор сделок',
-    intro: 'На графике показаны исполнения из прогона на истории. Выберите сделку, затем нажмите на вход или выход на графике, чтобы увидеть подробности.',
+    intro: 'На графике показаны сделки, смоделированные на исторических данных. Выберите сделку, затем нажмите на вход или выход на графике, чтобы увидеть подробности.',
     select: 'Выбрать закрытую сделку',
     entry: 'Вход',
     exit: 'Выход',
@@ -110,6 +112,7 @@ const copy = {
     instructions: 'Используйте проект TradeJS с указанными версиями и сохранённой историей Bybit за период прогона и прогрева. Выполните обе команды из папки проекта. Если конфигурация с таким именем уже есть, замените суффикс в обеих командах.',
     download: 'Скачать свечи и отчёт о сделках',
     result: 'Результаты закрытых сделок',
+    notice: 'Сделки смоделированы. На бирже цены исполнения и расходы могут отличаться. Бэктест не гарантирует будущую доходность.',
     side: 'Сторона',
     closed: 'Сделки',
     winRate: 'Доля прибыльных',
@@ -149,7 +152,7 @@ const movingAverages = [
 ];
 
 export function MarketplaceBacktest({ slug, report }: { slug: string; report: MarketplaceBacktestReport }) {
-  const { locale } = useLocale();
+  const { locale, t } = useLocale();
   const labels = copy[locale];
   const [selected, setSelected] = useState(() => Math.max(0, report.trades.findIndex(({ reason }) => reason.startsWith('CLOSE_'))));
   const [event, setEvent] = useState<'entry' | 'exit'>(report.averages ? 'entry' : 'exit');
@@ -286,6 +289,7 @@ export function MarketplaceBacktest({ slug, report }: { slug: string; report: Ma
       </div>
 
       <h3>{labels.result}</h3>
+      <p>{labels.notice}{' '}<Link href="/risks">{t.footer.risks}</Link></p>
       <div className="marketplace-table" tabIndex={0}>
         <table aria-label={labels.result}>
           <thead><tr><th scope="col">{labels.side}</th>

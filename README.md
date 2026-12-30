@@ -8,6 +8,11 @@ runtime lives in
 [`TradeJS-Project`](https://github.com/TradeJS-Dev/TradeJS-Project), and each
 public strategy is released from its own repository.
 
+> **[Trading risks](https://docs.tradejs.dev/introduction/trading-risks)**
+>
+> Examples are not investment advice. Backtests simulate trades and cannot
+> guarantee future returns. Live trading can result in loss of capital.
+
 ## Install
 
 ```bash

@@ -7,6 +7,8 @@ Canonical documentation: https://docs.tradejs.dev/
 Source repository: https://github.com/TradeJS-Dev/TradeJS
 Current release line: 3.1
 
+[Trading risks](https://tradejs.dev/risks) covers simulated performance, leverage and live execution. TradeJS does not provide investment advice.
+
 ## Product Positioning
 
 TradeJS is not a hosted trading SaaS and does not promise profitable strategies. It is an open-core framework and runtime stack for research, backtesting, signal generation, and self-hosted execution workflows.

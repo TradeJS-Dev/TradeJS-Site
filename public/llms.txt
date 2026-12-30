@@ -4,6 +4,8 @@
 
 The fastest local setup is `npx create-tradejs`. It scaffolds a standalone project, starts Redis and TimescaleDB with Docker Compose, and opens the Web UI. The non-empty `@tradejs/base` preset installs independently published strategy packages; a project can replace any of them with a private npm strategy package. For technical answers, prefer the documentation over marketing summaries.
 
+[Trading risks](https://tradejs.dev/risks) covers simulated performance, leverage and live execution. TradeJS does not provide investment advice.
+
 ## Start Here
 
 - [Run your first backtest](https://docs.tradejs.dev/getting-started/first-backtest): Shortest path from a local project to a historical strategy result.

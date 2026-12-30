@@ -113,6 +113,12 @@ export function Footer() {
         </div>
 
         <div className="mt-8 pt-6 border-t border-border text-center">
+          <p className="mx-auto mb-4 max-w-3xl text-sm leading-relaxed text-muted-foreground">
+            {t.footer.notice}{' '}
+            <Link href="/risks" className="whitespace-nowrap font-medium text-primary underline underline-offset-4 hover:text-accent-hover">
+              {t.footer.risks}
+            </Link>
+          </p>
           <p className="text-xs text-muted-foreground">
             &copy; {new Date().getFullYear()} TradeJS. {t.footer.rights}
           </p>

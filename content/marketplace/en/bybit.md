@@ -6,6 +6,8 @@ Use `bybit` when selecting the data source. A historical run only needs public c
 
 ## Connect a trading account
 
+Orders on a live account use real funds. Check the account and risk limits before enabling orders. [Trading risks](/risks)
+
 Add a Bybit account in TradeJS and reference its `accountId` in the deployment. Bybit limits the size and leverage of an order. TradeJS can block entry if it cannot confirm leverage or protection. [Connect and verify a trading account](https://docs.tradejs.dev/getting-started/run-strategy-in-production).
 
 ## Configuration keys

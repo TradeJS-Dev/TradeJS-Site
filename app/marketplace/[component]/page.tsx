@@ -89,7 +89,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 const markdownComponents: Components = {
   a({ href, children }) {
-    return href?.startsWith('/marketplace')
+    return href?.startsWith('/marketplace') || href === '/risks'
       ? <Link href={href}>{children}</Link>
       : <a href={href}>{children}</a>;
   },
@@ -182,6 +182,12 @@ function pluginArticle({ card, metadata, id }: PluginRelease, locale: Locale) {
         <Link href="/marketplace/trading-signals#backtest-report">
           {ru ? 'бэктесте Trading Signals с SMA 9 и 21' : 'Trading Signals SMA 9/21 backtest'}
         </Link>.
+      </p>
+      <p>
+        {ru
+          ? 'Сделки на графике смоделированы. Бэктест не гарантирует будущую доходность.'
+          : 'The chart shows simulated trades. Backtest results do not guarantee future returns.'}{' '}
+        <Link href="/risks">{ru ? 'Риски торговли' : 'Trading risks'}</Link>
       </p>
       <p><a href="/marketplace/reports/lightweight-charts.html">
         {ru ? 'Открыть график с 18 сделками BTCUSDT' : 'Explore 18 BTCUSDT trades on the chart'}
