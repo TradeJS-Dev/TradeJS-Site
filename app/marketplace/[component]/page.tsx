@@ -15,6 +15,7 @@ import { StrategySignalChart } from '@/components/tradejs/marketplace-signal-cha
 import type { StrategySlug } from '@/components/tradejs/marketplace-signal-chart/examples';
 import type { Locale } from '@/lib/i18n';
 import { catalog, componentPath, type CatalogItem } from '@/lib/marketplace';
+import { componentTitle } from '@/lib/marketplace-examples';
 import maBacktest from '@/public/marketplace/reports/ma-strategy.json';
 import signalsBacktest from '@/public/marketplace/reports/trading-signals.json';
 import type { MarketplaceBacktestReport } from '@/components/tradejs/marketplace-backtest';
@@ -71,17 +72,18 @@ async function getItem(params: PageProps['params']) {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { item } = await getItem(params);
   const canonical = componentPath(item);
+  const title = componentTitle(item.id, item.name, item.category);
   const description = item.description.en;
   return {
-    title: item.name,
+    title,
     description,
     alternates: { canonical },
     openGraph: {
-      title: `${item.name} | TradeJS Marketplace`,
+      title: `${title} | TradeJS`,
       description,
       url: absoluteUrl(canonical),
     },
-    twitter: { title: `${item.name} | TradeJS Marketplace`, description },
+    twitter: { title: `${title} | TradeJS`, description },
   };
 }
 
@@ -175,6 +177,12 @@ function pluginArticle({ card, metadata, id }: PluginRelease, locale: Locale) {
     <h2 id="configuration-table">{ru ? 'Как использовать' : 'Usage'}</h2>
     <p>{card.instructions[locale]}</p>
     {id === 'lightweight-charts' && <>
+      <p>
+        {ru ? 'Исходные сигналы для этого графика показаны в ' : 'To check the signal behind each fill, open the '}
+        <Link href="/marketplace/trading-signals#backtest-report">
+          {ru ? 'бэктесте Trading Signals с SMA 9 и 21' : 'Trading Signals SMA 9/21 backtest'}
+        </Link>.
+      </p>
       <p><a href="/marketplace/reports/lightweight-charts.html">
         {ru ? 'Открыть график с 18 сделками BTCUSDT' : 'Explore 18 BTCUSDT trades on the chart'}
       </a></p>
@@ -182,6 +190,9 @@ function pluginArticle({ card, metadata, id }: PluginRelease, locale: Locale) {
         {ru ? 'Скачать отчёт Trading Signals' : 'Download the Trading Signals report'} (JSON)
       </a></p>
     </>}
+    {id === 'ccxt' && <p>{ru
+      ? 'В этом примере для торгового бота на TypeScript мы проверяем входные данные. Сравните время соседних свечей в результате. Для минутного интервала разница должна составлять 60 000 мс. Адаптер работает только на чтение.'
+      : 'For a TypeScript trading bot, check the candle timestamps before calculating a signal. In this example, consecutive one-minute candles should be 60,000 ms apart. This adapter only reads data.'}</p>}
     {card.kind !== 'viewer' && <MarketplaceCodeBlock code={card.example} title="Terminal" />}
     <h2>{ru ? 'Ограничения' : 'Limitations'}</h2>
     <p>{card.limit[locale]}</p>

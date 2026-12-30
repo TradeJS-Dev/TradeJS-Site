@@ -1,7 +1,7 @@
 export const siteConfig = {
   name: 'TradeJS',
   url: 'https://tradejs.dev',
-  title: 'TradeJS — TypeScript Trading & Backtesting Framework',
+  title: 'TradeJS — TypeScript Backtesting Framework for Trading Strategies',
   description:
     'Build, backtest, and run algorithmic trading strategies in TypeScript with a self-hosted runtime, typed APIs, and reproducible backtests.',
   shortDescription:

@@ -1,5 +1,7 @@
 MaStrategy looks for the fast moving average to cross the slow one.
 
+To see a crossover without these entry filters, [replay the SMA 9/21 example from Trading Signals](/marketplace/trading-signals#backtest-report). Compare the signal candle with the next candle, where the simulated order fills.
+
 ## How to read the chart
 
 The fast line responds to recent candles sooner. A cross above the slow line points toward a possible rise. A cross below points toward a possible decline.

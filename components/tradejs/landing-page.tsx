@@ -1,5 +1,4 @@
-'use client';
-
+import { CrossoverPreview } from './crossover-preview';
 import { Header } from './header';
 import { Hero } from './hero';
 import { TradingModels } from './trading-models';
@@ -19,7 +18,7 @@ export function LandingPage() {
         <Hero />
         <TradingModels />
         <StrategyAuthoring />
-        <MarketplacePreview />
+        <MarketplacePreview chart={<CrossoverPreview />} />
         <DeveloperExperience />
         <McpAccess />
         <Execution />

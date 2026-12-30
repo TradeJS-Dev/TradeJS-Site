@@ -1,5 +1,7 @@
 TrendLine looks for price to break through a line drawn from recent highs or lows.
 
+New to TradeJS? [Run your first backtest](https://docs.tradejs.dev/getting-started/first-backtest), then try the TrendLine commands below. To compare a line break with a moving average crossover, [inspect the signal and entry candles](/marketplace/trading-signals#backtest-report).
+
 ## How to read the chart
 
 The sloping line connects earlier turning points. The example highlights the candle that breaks it, and any later follow-through or retest.

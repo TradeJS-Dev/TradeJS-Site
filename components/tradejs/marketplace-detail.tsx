@@ -2,9 +2,10 @@
 
 import type { ReactNode } from 'react';
 import Link from 'next/link';
-import { Activity, ArrowDown, ArrowLeft, Plug, Puzzle } from 'lucide-react';
+import { Activity, ArrowDown, ArrowLeft, ArrowRight, Plug, Puzzle } from 'lucide-react';
 import type { Locale } from '@/lib/i18n';
 import { marketplaceCategoryAnchor, type CatalogItem } from '@/lib/marketplace';
+import { nextExamples } from '@/lib/marketplace-examples';
 import { Footer } from './footer';
 import { Header } from './header';
 import { useLocale } from './locale-provider';
@@ -23,6 +24,7 @@ const copy = {
     plugins: 'Plugin',
     setup: 'Connect',
     setupTitle: 'Project configuration',
+    related: 'Related examples',
     setupHelp: 'Merge this example into your existing project configuration.',
     included: 'Already included if your project uses basePreset. This example shows explicit registration.',
   },
@@ -33,6 +35,7 @@ const copy = {
     plugins: 'Плагин',
     setup: 'Подключить',
     setupTitle: 'Конфигурация проекта',
+    related: 'Другие примеры',
     setupHelp: 'Добавьте настройки из примера в существующую конфигурацию проекта.',
     included: 'Уже входит в basePreset. Пример показывает, как подключить компонент отдельно.',
   },
@@ -109,6 +112,16 @@ export function MarketplaceDetail({
           <article className="marketplace-article" aria-label={item.name}>
             {articles[locale]}
             {backtest && <MarketplaceBacktest key={item.id} slug={item.id} report={backtest} />}
+            <nav className="marketplace-related" aria-labelledby="related-title">
+              <h2 id="related-title">{labels.related}</h2>
+              {nextExamples(item.id, item.category).map(example => (
+                <Link key={example.id} href={example.href} prefetch={false}>
+                  <strong>{example.name}</strong>
+                  <span>{example[locale]}</span>
+                  <ArrowRight size={16} aria-hidden="true" />
+                </Link>
+              ))}
+            </nav>
           </article>
           <div className="marketplace-detail-sidebar">
             <aside id="connect" className="marketplace-setup" aria-labelledby="connect-title">

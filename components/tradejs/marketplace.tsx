@@ -4,14 +4,14 @@ import { useState, useSyncExternalStore } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import {
-  Activity, ArrowDown, ArrowRight, ArrowUpRight, Box, Code2,
+  Activity, ArrowDown, ArrowRight, ArrowUpRight, Box, Code2, LayoutGrid,
   Plug, Puzzle, Search, X,
 } from 'lucide-react';
 import {
   Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger,
 } from '@/components/ui/dialog';
 import { breakoutIndex } from '@/lib/head-and-shoulders-demo';
-import { catalog, componentPath, marketplaceCategoryAnchor, marketplaceDocs, type CatalogItem, type Category } from '@/lib/marketplace';
+import { catalog, componentPath, marketplaceCategoryAnchor, marketplaceDocs, type CatalogItem } from '@/lib/marketplace';
 import { useLocale } from './locale-provider';
 import { Header } from './header';
 import { Footer } from './footer';
@@ -30,6 +30,7 @@ const copy = {
     guide: 'Configuration reference',
     catalog: 'Component catalog',
     filters: 'Component type',
+    all: 'All',
     strategies: 'Strategies',
     patternPreview: 'Example of a head and shoulders pattern and its neckline break.',
     connectors: 'Adapters',
@@ -54,6 +55,7 @@ const copy = {
     guide: 'Справочник по конфигурации',
     catalog: 'Каталог компонентов',
     filters: 'Тип компонента',
+    all: 'Все',
     strategies: 'Стратегии',
     patternPreview: 'Пример фигуры «голова и плечи» с пробоем линии шеи.',
     connectors: 'Адаптеры',
@@ -74,6 +76,7 @@ const copy = {
 } as const;
 
 const categories = [
+  { id: 'all', icon: LayoutGrid },
   { id: 'strategies', icon: Activity },
   { id: 'connectors', icon: Plug },
   { id: 'plugins', icon: Puzzle },
@@ -84,9 +87,9 @@ function subscribeToCategory(onChange: () => void) {
   return () => window.removeEventListener('hashchange', onChange);
 }
 
-function categoryFromHash(): Category {
+function categoryFromHash() {
   const anchor = window.location.hash.slice(1);
-  return categories.find(({ id }) => marketplaceCategoryAnchor[id] === anchor)?.id ?? 'strategies';
+  return categories.find(({ id }) => marketplaceCategoryAnchor[id] === anchor)?.id ?? 'all';
 }
 
 const categoryCounts = {
@@ -153,7 +156,7 @@ function CatalogCard({ item, published, downloads }: { item: CatalogItem; publis
           <code>{item.packageName}</code>
           {item.base && <span className="marketplace-base">base</span>}
         </div>
-        <h3><Link href={href} className="marketplace-card-link">{item.name}</Link></h3>
+        <h3><Link href={href} prefetch={false} className="marketplace-card-link">{item.name}</Link></h3>
         <p>{item.description[locale]}</p>
         {item.repository && (
           <a className="marketplace-card-source" href={item.repository} aria-label={`${item.name} · GitHub`}>
@@ -190,15 +193,15 @@ function CatalogCard({ item, published, downloads }: { item: CatalogItem; publis
 
 export function Marketplace({ plugins, publishedPackages }: { plugins: CatalogItem[]; publishedPackages: string[] }) {
   const items = [...catalog, ...plugins];
-  const counts = { ...categoryCounts, plugins: categoryCounts.plugins + plugins.length };
+  const counts = { ...categoryCounts, all: items.length, plugins: categoryCounts.plugins + plugins.length };
   const { locale } = useLocale();
   const labels = copy[locale];
-  const filter = useSyncExternalStore<Category>(subscribeToCategory, categoryFromHash, () => 'strategies');
+  const filter = useSyncExternalStore(subscribeToCategory, categoryFromHash, () => 'all' as const);
   const [search, setSearch] = useState('');
   const downloads = useMarketplaceDownloads();
   const query = search.trim().toLocaleLowerCase(locale);
   const results = items.filter((item) =>
-    item.category === filter &&
+    (filter === 'all' || item.category === filter) &&
     [item.name, item.packageName, item.id, item.description[locale]].some(
       (value) => value.toLocaleLowerCase(locale).includes(query),
     ),
@@ -223,7 +226,8 @@ export function Marketplace({ plugins, publishedPackages }: { plugins: CatalogIt
           </div>
         </section>
 
-        <section id="catalog" aria-labelledby="catalog-title" className="marketplace-container marketplace-catalog">
+        <section id={marketplaceCategoryAnchor.all} aria-labelledby="catalog-title" className="marketplace-container marketplace-catalog">
+          <span id={marketplaceCategoryAnchor.strategies} className="marketplace-category-anchor" aria-hidden="true" />
           <span id={marketplaceCategoryAnchor.connectors} className="marketplace-category-anchor" aria-hidden="true" />
           <span id={marketplaceCategoryAnchor.plugins} className="marketplace-category-anchor" aria-hidden="true" />
           <div className="marketplace-toolbar">

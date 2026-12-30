@@ -20,7 +20,8 @@ const LAST_STAGE = stages.length - 1;
 const clampProgress = (value: number) => Math.min(0.99999, Math.max(0, value));
 
 function getScrollTrack(section: HTMLElement, panel: HTMLElement) {
-  const stickyTop = Number.parseFloat(getComputedStyle(panel).top);
+  // During route transitions a hidden panel can have a computed top of "auto".
+  const stickyTop = Number.parseFloat(getComputedStyle(panel).top) || 0;
   return {
     start: section.getBoundingClientRect().top + window.scrollY - stickyTop,
     distance: Math.max(1, section.offsetHeight - panel.offsetHeight),
@@ -45,6 +46,7 @@ export function StrategyReplay() {
     let pendingFrame = 0;
     const update = () => {
       pendingFrame = 0;
+      if (!stickyPanel.isConnected || !stickyPanel.offsetHeight) return;
       const { start, distance } = getScrollTrack(section, stickyPanel);
       const progress = clampProgress((window.scrollY - start) / distance);
       const scaled = progress * stages.length;

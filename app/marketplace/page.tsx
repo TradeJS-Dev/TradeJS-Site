@@ -7,7 +7,7 @@ import './marketplace.css';
 
 export const revalidate = 3600;
 
-const title = 'Marketplace';
+const title = 'Marketplace for trading strategies, adapters and plugins';
 const description = 'Find trading strategies, exchange adapters, data providers, and other plugins for your TradeJS project.';
 
 export const metadata: Metadata = {

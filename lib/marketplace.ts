@@ -5,8 +5,9 @@ import { strategies } from './marketplace-strategies';
 export type Localized = Record<Locale, string>;
 export type Category = 'strategies' | 'connectors' | 'plugins';
 
-export const marketplaceCategoryAnchor: Record<Category, string> = {
-  strategies: 'catalog',
+export const marketplaceCategoryAnchor = {
+  all: 'catalog',
+  strategies: 'strategies',
   connectors: 'adapters',
   plugins: 'plugins',
 };

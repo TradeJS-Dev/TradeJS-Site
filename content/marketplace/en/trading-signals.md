@@ -1,5 +1,7 @@
 The blue line tracks the mean closing price of the last 9 candles. The yellow line covers 21 candles. Both use [trading-signals](https://github.com/bennycode/trading-signals). Select **Entry** in the [trade replay](#backtest-report) to inspect both values on the signal candle.
 
+This JavaScript example uses 672 closed 15-minute candles. Check the moving average crossover below, then [open the same backtest in Lightweight Charts](/marketplace/lightweight-charts) to inspect the 18 closed trades. The remaining position was still open at the end of the sample.
+
 ## Show the averages
 
 Append the package to `indicators` in `tradejs.config.ts` and keep your other modules in place. Restart TradeJS. Enable **Trading Signals · SMA 9** and **Trading Signals · SMA 21** in the chart indicator menu. Each line starts once its full window is available.

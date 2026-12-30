@@ -132,6 +132,21 @@
 
 .marketplace-article a:hover { color: var(--accent-hover); }
 
+.marketplace-related { margin-top: 2.5rem; }
+.marketplace-related a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  padding: 0.9rem 0;
+  border-top: 1px solid var(--border);
+  text-decoration: none;
+  gap: 0 1rem;
+  line-height: 1.5;
+}
+.marketplace-related span { color: var(--muted-foreground); font-size: 0.9rem; }
+.marketplace-related svg { grid-area: 1 / 2 / 3; }
+.marketplace-related a:hover strong { text-decoration: underline; }
+
 .marketplace-article code {
   color: var(--accent-hover);
   font: 0.86em var(--font-jetbrains-mono), monospace;

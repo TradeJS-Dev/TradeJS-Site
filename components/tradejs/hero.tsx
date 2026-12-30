@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { ArrowUpRight, Check, Copy } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Check, Copy } from 'lucide-react';
 import { exitIndex } from '@/lib/head-and-shoulders-demo';
 import { siteConfig } from '@/lib/site-config';
 import { reachYandexMetrikaGoal } from '@/lib/yandex-metrika';
@@ -58,6 +58,10 @@ export function Hero() {
               </button>
             </div>
           </div>
+          <a href="#examples" className="mt-4 inline-flex w-fit items-center gap-2 py-2 text-sm font-semibold text-primary hover:underline">
+            {locale === 'ru' ? 'Посмотреть бэктест и примеры плагинов' : 'See a backtest and plugin examples'}
+            <ArrowDown size={15} aria-hidden="true" />
+          </a>
         </div>
       </section>
       <StrategyReplay />

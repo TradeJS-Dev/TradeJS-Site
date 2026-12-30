@@ -1,8 +1,10 @@
 'use client';
 
 import Link from 'next/link';
+import type { ReactNode } from 'react';
 import { Activity, ArrowRight, Plug, Puzzle } from 'lucide-react';
 import { catalog, componentPath, marketplaceCategoryAnchor } from '@/lib/marketplace';
+import { examples, featuredPlugins } from '@/lib/marketplace-examples';
 import { useLocale } from './locale-provider';
 
 const featured = catalog.filter(({ id }) => ['breakout', 'bybit', 'indicators', 'predictasiax'].includes(id));
@@ -16,6 +18,10 @@ const copy = {
     connectors: 'Exchange adapter',
     plugins: 'Plugin',
     dataProvider: 'Data provider',
+    heading: 'TypeScript backtest examples',
+    replay: 'Follow a moving average crossover from the signal candle to the next open. The blue and yellow lines show the first day of the BTCUSDT backtest.',
+    watch: 'Open the interactive backtest',
+    integrations: 'Featured integrations',
   },
   ru: {
     intro: 'Выберите стратегию, адаптер биржи, источник данных или другой плагин. У каждого компонента есть пример подключения в',
@@ -25,6 +31,10 @@ const copy = {
     connectors: 'Адаптер биржи',
     plugins: 'Плагин',
     dataProvider: 'Источник данных',
+    heading: 'Примеры бэктестов на TypeScript',
+    replay: 'Посмотрите, как после пересечения средних симулятор открывает позицию на следующей свече. На графике первый день бэктеста BTCUSDT.',
+    watch: 'Разобрать сделки на графике',
+    integrations: 'Примеры интеграций',
   },
 } as const;
 
@@ -34,7 +44,7 @@ const appearance = {
   plugins: { Icon: Puzzle, classes: 'bg-violet-400/10 text-violet-300' },
 };
 
-export function MarketplacePreview() {
+export function MarketplacePreview({ chart }: { chart: ReactNode }) {
   const { locale } = useLocale();
   const labels = copy[locale];
 
@@ -87,6 +97,37 @@ export function MarketplacePreview() {
             );
           })}
         </ul>
+      </div>
+      <div id="examples" className="mx-auto mt-10 grid max-w-6xl scroll-mt-24 gap-8 lg:grid-cols-[1fr_1.1fr] lg:gap-12 lg:px-10">
+        <div className="min-w-0">
+          <h3 className="text-2xl font-bold tracking-tight sm:text-3xl">{labels.heading}</h3>
+          <p className="mt-3 leading-relaxed text-muted-foreground">{labels.replay}</p>
+          {chart}
+          <Link className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-primary hover:underline"
+            href="/marketplace/trading-signals#backtest-report">
+            {labels.watch} <ArrowRight size={16} aria-hidden="true" />
+          </Link>
+        </div>
+        <nav aria-label={labels.integrations} className="min-w-0">
+          <h3 className="mb-1 text-lg font-bold">{labels.integrations}</h3>
+          <ul className="divide-y divide-border">
+            {featuredPlugins.map(id => (
+              <li key={id}>
+                <Link
+                  href={componentPath({ id })}
+                  prefetch={false}
+                  className="group flex items-center justify-between gap-3 py-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                >
+                  <span>
+                    <span className="block font-semibold group-hover:text-primary">{examples[id].name}</span>
+                    <span className="block text-sm text-muted-foreground">{examples[id][locale]}</span>
+                  </span>
+                  <ArrowRight size={16} aria-hidden="true" className="shrink-0 text-muted-foreground group-hover:text-primary" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </div>
     </section>
   );
