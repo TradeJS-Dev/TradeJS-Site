@@ -8,7 +8,13 @@ Suppose a cup on another contract already occupies one slot. The next chart show
 
 <!-- signal-chart -->
 
-An existing position blocks a new entry on that contract. A pending submission holds a slot until the host confirms its status. When both slots are taken, the portfolio skips new signals. Each pattern supplies its own stop and target.
+An existing position blocks a new entry on that contract. A pending submission holds a slot until the host confirms its status. When both slots are taken, the portfolio skips new signals.
+
+## How the trade closes
+
+Each pattern sets the stop and target for its own trade. Closing one position leaves the other trade’s levels unchanged. A third signal arriving while both slots are full expires. Once a slot opens up, the portfolio needs a fresh signal.
+
+<!-- exit-example -->
 
 ## Configuration keys
 

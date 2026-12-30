@@ -1,6 +1,6 @@
 import { ArrowRight, CircleDot, Flag, LogOut, Shield, Split } from 'lucide-react';
 import { type ExitExample, type ExitOutcome, type ExitPlot } from '@/lib/marketplace-exits';
-import { PricePlot } from './marketplace-signal-chart';
+import { PricePlot, StrategyPriceExample } from './marketplace-signal-chart';
 import { examples, type StrategyExample, type StrategySlug } from './marketplace-signal-chart/examples';
 import type { Locale } from '@/lib/i18n';
 import type { StrategyDefaults } from '@/lib/marketplace-configuration';
@@ -170,6 +170,14 @@ export function MarketplaceExitExample({
   locale: Locale;
   strategy: StrategySlug;
 }) {
+  if (example.outcome === 'planned') {
+    return (
+      <section id="exit-example" className="marketplace-exit-example" aria-labelledby="exit-example-title">
+        <h3 id="exit-example-title">{example.title[locale]}</h3>
+        <StrategyPriceExample example={example.chart} locale={locale} chartId={`${strategy}-exit`} />
+      </section>
+    );
+  }
   const labels = copy[locale];
   const Icon = outcomeIcons[example.outcome];
   const params = defaults?.params ?? {};

@@ -203,6 +203,6 @@ export default async function MarketplaceComponent({ params }: PageProps) {
     defaults={strategyDefaults}
     backtest={backtests.get(item.id)}
     metadata={plugin?.metadata ?? (packages as Record<string, MarketplacePackage>)[item.packageName]}
-    exitExample={exitExamples[item.id]}
+    exitOutcome={exitExamples[item.id]?.outcome}
   />;
 }

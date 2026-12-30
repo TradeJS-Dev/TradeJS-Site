@@ -46,19 +46,19 @@ export function MarketplaceDetail({
   defaults,
   metadata,
   backtest,
-  exitExample,
+  exitOutcome,
 }: {
   item: CatalogItem;
   articles: Record<Locale, ReactNode>;
   defaults?: StrategyDefaults;
   metadata?: MarketplacePackage;
   backtest?: MarketplaceBacktestReport;
-  exitExample?: ExitExample;
+  exitOutcome?: ExitExample['outcome'];
 }) {
   const { locale } = useLocale();
   const labels = copy[locale];
   const Icon = icons[item.category];
-  const exitLink = exitExample?.outcome === 'protect'
+  const exitLink = exitOutcome === 'protect'
     ? (locale === 'ru' ? 'Перенос стопа' : 'Stop adjustment')
     : (locale === 'ru' ? 'Сценарий выхода' : 'Exit example');
 
@@ -85,7 +85,7 @@ export function MarketplaceDetail({
                     ? (locale === 'ru' ? 'Как использовать' : 'Usage')
                     : (locale === 'ru' ? 'Ключи конфигурации' : 'Configuration keys')}
                 </a>
-                {exitExample && <a className="marketplace-detail-jump" href="#exit-example">
+                {exitOutcome && <a className="marketplace-detail-jump" href="#exit-example">
                   {exitLink}
                 </a>}
                 {backtest && <a className="marketplace-detail-jump" href="#backtest-report">

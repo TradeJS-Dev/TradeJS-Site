@@ -1,4 +1,5 @@
 import type { Locale } from './i18n';
+import type { StrategyExample } from '@/components/tradejs/marketplace-signal-chart/examples';
 
 export type ExitOutcome = 'close' | 'partial' | 'protect';
 export type ExitPlot = 'time' | 'cross' | 'line' | 'trail' | 'partial' | 'opposite' | 'zone' | 'retest' | 'protect' | 'context';
@@ -8,6 +9,10 @@ export type ExitExample = {
   keys: string[];
   outcome: ExitOutcome;
   plot?: ExitPlot;
+} | {
+  outcome: 'planned';
+  title: Record<Locale, string>;
+  chart: StrategyExample;
 };
 
 export const exitExamples: Record<string, ExitExample> = {
@@ -171,6 +176,35 @@ export const exitExamples: Record<string, ExitExample> = {
     outcome: 'protect',
     plot: 'protect',
   },
+  'impulse-fade': {
+    outcome: 'planned',
+    title: { en: 'One hour after the signal', ru: 'Через час после сигнала' },
+    chart: {
+      closes: [39, 48, 57, 53, 65, 61, 43, 49, 54],
+      wicks: { 4: [45, 76] },
+      guides: [{ points: [[4, 81], [8, 81]], color: 'violet' }],
+      zones: [{ bars: [5, 8], prices: [23, 81] }],
+      markers: [
+        { bar: 5, en: 'The short opens on the first candle after the signal. Purple marks the stop above the signal high.', ru: 'Шорт открывается на первой свече после сигнала. Фиолетовая линия показывает стоп выше максимума сигнальной свечи.' },
+        { bar: 8, en: 'The fourth candle closes without hitting the stop. The strategy exits even though price has started to rebound.', ru: 'Четвёртая свеча закрылась, стоп не сработал. Стратегия закрывает позицию по времени, хотя цена уже отскочила от минимума.' },
+      ],
+    },
+  },
+  'intraday-noise-breakout': {
+    outcome: 'planned',
+    title: { en: 'Midnight UTC', ru: 'Полночь по UTC' },
+    chart: {
+      closes: [32, 38, 42, 57, 61, 65, 58, 69, 63, 67],
+      guides: [
+        { points: [[0, 49], [3, 49]], color: 'blue' },
+        { points: [[4, 35], [9, 35]], color: 'violet' },
+      ],
+      markers: [
+        { bar: 4, en: 'A long opens at 22:30 UTC after a close above the blue band. The purple line marks the stop.', ru: 'В 22:30 UTC после закрытия выше синей границы открывается лонг. Фиолетовая линия отмечает стоп.' },
+        { bar: 9, en: 'The 23:45 candle closes at midnight. The strategy closes the long and waits for a new day’s signal.', ru: 'Свеча, открытая в 23:45, закрывается в полночь. Стратегия закрывает лонг и ждёт нового сигнала на следующие сутки.' },
+      ],
+    },
+  },
   'liquidity-tails': {
     trigger: {
       en: "An enabled rule detects invalidation, an opposite retest, or a retest that would otherwise add to the position.",
@@ -225,6 +259,21 @@ export const exitExamples: Record<string, ExitExample> = {
     outcome: 'close',
     plot: 'time',
   },
+  'pooled-risk': {
+    outcome: 'planned',
+    title: { en: 'One slot opens up', ru: 'Освобождается одно место' },
+    chart: {
+      closes: [54, 61, 70, 66, 72, 81, 77, 84, 89],
+      guides: [
+        { points: [[3, 48], [8, 48]], color: 'violet' },
+        { points: [[3, 90], [8, 90]], color: 'blue' },
+      ],
+      markers: [
+        { bar: 3, en: 'The second cup takes the last slot. Its purple stop and blue target apply only to this contract.', ru: 'Вторая чашка занимает последнее место. Фиолетовый стоп и синяя цель относятся только к этому контракту.' },
+        { bar: 8, en: 'Price reaches the target. Once the exit is confirmed, a new signal from either pattern can use the free slot.', ru: 'Цена достигла цели. После подтверждения выхода свободное место может занять новый сигнал любой из двух фигур.' },
+      ],
+    },
+  },
   'relative-rotation': {
     trigger: {
       en: "A confirmed change in a symbol’s relative strength versus Bitcoin points the other way.",
@@ -243,6 +292,37 @@ export const exitExamples: Record<string, ExitExample> = {
     outcome: 'close',
     plot: 'line',
   },
+  'ridge-m15': {
+    outcome: 'planned',
+    title: { en: 'A stop on an additional entry', ru: 'Стоп по дополнительному входу' },
+    chart: {
+      closes: [52, 62, 66, 64, 75, 63, 57, 60, 46, 34],
+      guides: [
+        { points: [[0, 31], [9, 31]], color: 'violet' },
+        { points: [[0, 89], [9, 89]], color: 'blue' },
+      ],
+      markers: [
+        { bar: 2, en: 'The additional long opens after confirmation. The original TradingPatterns stop and target remain in place.', ru: 'После подтверждения открывается дополнительный лонг. Стоп и цель остаются на уровнях исходного сигнала TradingPatterns.' },
+        { bar: 9, en: 'Price reverses and hits the purple stop. The smaller risk budget reduced the quantity, leaving the stop at the same price.', ru: 'Цена развернулась и задела фиолетовый стоп. Из-за меньшего лимита риска портфель сократил объём при входе, сохранив цену стопа.' },
+      ],
+    },
+  },
+  'session-agent': {
+    outcome: 'planned',
+    title: { en: 'End of the Tokyo session', ru: 'Конец сессии в Токио' },
+    chart: {
+      closes: [57, 64, 73, 68, 61, 65, 54, 51, 59, 49],
+      guides: [
+        { points: [[0, 45], [9, 45]] },
+        { points: [[0, 85], [9, 85]], color: 'blue' },
+        { points: [[0, 25], [9, 25]], color: 'violet' },
+      ],
+      markers: [
+        { bar: 2, en: 'The long is still open. Price is above the gold entry line but below the blue target.', ru: 'Лонг ещё открыт. Цена выше золотой линии входа, но ниже синей цели.' },
+        { bar: 9, en: 'At 15:30 in Tokyo the prototype requests an exit. Neither the target nor the purple stop was hit.', ru: 'В 15:30 по Токио прототип запрашивает закрытие. За сессию цена не дошла ни до цели, ни до фиолетового стопа.' },
+      ],
+    },
+  },
   'shark': {
     trigger: {
       en: "An opposite Shark confirms at C.",
@@ -260,6 +340,22 @@ export const exitExamples: Record<string, ExitExample> = {
     keys: ["STRUCTURE_ZONES_EXIT_ON_OPPOSITE_SIGNAL"],
     outcome: 'close',
     plot: 'zone',
+  },
+  'sweep-fvg-reversal': {
+    outcome: 'planned',
+    title: { en: 'Target at twice the initial risk', ru: 'Пример выхода по цели 2R' },
+    chart: {
+      closes: [36, 39, 47, 43, 54, 69, 63, 71, 78, 84],
+      guides: [
+        { points: [[1, 39], [9, 39]] },
+        { points: [[1, 16], [9, 16]], color: 'violet' },
+        { points: [[1, 85], [9, 85]], color: 'blue' },
+      ],
+      markers: [
+        { bar: 1, en: 'The distance from the gold signal price to the purple stop is one unit of risk (1R).', ru: 'Расстояние от цены сигнала на золотой линии до фиолетового стопа принимаем за единицу риска (1R).' },
+        { bar: 9, en: 'Price touches the blue target, 2R above the signal. A fill above the signal would leave less distance to this target.', ru: 'Цена касается синей цели на 2R выше сигнала. Если покупка прошла дороже цены сигнала, расстояние до этой цели будет меньше.' },
+      ],
+    },
   },
   'trading-patterns': {
     trigger: {

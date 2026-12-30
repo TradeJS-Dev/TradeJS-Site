@@ -10,6 +10,12 @@ A TradingPatterns signal with one target can get a second check if its quality s
 
 The next 15-minute candle must close in the trade direction without touching either the stop or the target. At the following open, the portfolio checks for a free slot and sufficient reward relative to risk after costs. These additional entries use half the normal risk budget.
 
+## How the trade closes
+
+An additional entry keeps the original pattern’s stop and target. Touching either level during the confirmation candle cancels the setup. Once the trade opens, those same levels govern the position. In this example price first moves in the trade’s favor and then reverses to the stop.
+
+<!-- exit-example -->
+
 ## Configuration keys
 
 | Group | Keys | Purpose |

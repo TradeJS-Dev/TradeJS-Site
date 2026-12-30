@@ -459,6 +459,49 @@ export const examples = {
       },
     ],
   },
+  'impulse-fade': {
+    closes: [21, 28, 26, 34, 30, 37, 45, 39, 43, 48, 41, 52, 57, 54, 63, 60, 79, 71, 58, 62, 53],
+    wicks: { 16: [53, 93] },
+    guides: [{ points: [[0, 21], [16, 21]], color: 'blue' }],
+    lower: {
+      values: [9, 15, 11, 12, 9, 8, 11, 12, 7, 9, 14, 11, 12, 10, 13, 9, 96, 29, 21, 17, 15],
+      en: 'Turnover per 15-minute candle',
+      ru: 'Оборот за 15 минут',
+    },
+    markers: [
+      {
+        bar: 0,
+        en: 'The blue line marks the close four hours before the signal.',
+        ru: 'Синяя линия отмечает цену закрытия за четыре часа до сигнала.',
+      },
+      {
+        bar: 16,
+        en: 'Price has gained over 4%. Turnover spikes and the candle closes 65% of the way from low to high. The short still needs both market checks.',
+        ru: 'Цена выросла больше чем на 4%. Оборот резко увеличился, свеча закрылась на 65% пути от минимума до максимума. Для шорта нужны ещё две проверки рынка.',
+      },
+    ],
+  },
+  'intraday-noise-breakout': {
+    closes: [48, 52, 45, 41, 46, 51, 56, 59, 62, 72, 69, 77, 74, 83],
+    wicks: { 7: [52, 68] },
+    guides: [
+      { points: [[0, 48], [13, 48]] },
+      { points: [[0, 56], [3, 60], [5, 58], [7, 62], [9, 65], [13, 69]], color: 'blue', solid: true },
+      { points: [[0, 40], [3, 36], [5, 38], [7, 34], [9, 31], [13, 27]], color: 'blue', solid: true },
+    ],
+    markers: [
+      {
+        bar: 7,
+        en: 'The wick crosses the upper band, but the half-hour closes inside. No entry.',
+        ru: 'Тень вышла за верхнюю границу, но в конце получаса цена осталась внутри диапазона. Входа нет.',
+      },
+      {
+        bar: 9,
+        en: 'The next half-hour closes above the new upper band. This is the first long signal of the UTC day.',
+        ru: 'Через полчаса цена закрывается выше новой верхней границы. Это первый сигнал на покупку за сутки по UTC.',
+      },
+    ],
+  },
   'liquidity-tails': {
     closes: [59, 66, 52, 46, 57, 64, 70, 58, 50, 55, 65, 73, 68, 80],
     wicks: { 3: [25, 56], 8: [32, 60] },
@@ -669,6 +712,27 @@ export const examples = {
       { bar: 10, en: 'The next candle closes higher without touching the stop or target. Entry is possible at the next open.', ru: 'Следующая свеча закрывается ростом, не касаясь стопа и цели. Вход возможен на следующем открытии.' },
     ],
   },
+  'session-agent': {
+    closes: [33, 40, 35, 44, 49, 42, 38, 45, 51, 58, 53, 61, 69, 65, 73],
+    zones: [{ bars: [0, 7], prices: [16, 84] }],
+    guides: [
+      { points: [[7, 45], [14, 45]] },
+      { points: [[7, 85], [14, 85]], color: 'blue' },
+      { points: [[7, 25], [14, 25]], color: 'violet' },
+    ],
+    markers: [
+      {
+        bar: 3,
+        en: 'The shaded area shows the end of the 96-candle history available before the Tokyo open.',
+        ru: 'В выделенной области видны последние из 96 свечей, доступных перед открытием сессии в Токио.',
+      },
+      {
+        bar: 7,
+        en: 'At 09:00 in Tokyo the prototype forecasts +20 basis points. This clears the +16 threshold for a long. The candles to the right play no part in the decision.',
+        ru: 'В 09:00 по Токио модель прогнозирует рост на 20 базисных пунктов. Это выше порога 16 для лонга. Свечи справа в расчёт не входят.',
+      },
+    ],
+  },
   shark: {
     closes: [44, 31, 18, 38, 62, 74, 63, 53, 68, 82, 66, 44, 21, 26, 30, 43],
     wicks: { 2: [14, 34], 5: [62, 78], 7: [48, 65], 9: [66, 86], 12: [16, 43] },
@@ -694,6 +758,32 @@ export const examples = {
         bar: 11,
         en: 'Price closes above the zone, illustrating a breakout entry.',
         ru: 'Цена закрывается выше зоны. Это пример входа на пробое.',
+      },
+    ],
+  },
+  'sweep-fvg-reversal': {
+    closes: [42, 38, 48, 40, 34, 33, 37, 40, 66, 72, 81, 68, 75, 82, 77, 88],
+    wicks: { 2: [36, 52], 5: [14, 40], 7: [34, 44], 9: [60, 76], 12: [54, 79] },
+    guides: [
+      { points: [[0, 26], [6, 26]] },
+      { points: [[2, 52], [8, 52]], color: 'violet' },
+    ],
+    zones: [{ bars: [8, 14], prices: [44, 60] }],
+    markers: [
+      {
+        bar: 5,
+        en: 'Price dips below the hourly low and closes back above the gold line.',
+        ru: 'Цена опускается ниже часового минимума и закрывается выше золотой линии.',
+      },
+      {
+        bar: 8,
+        en: 'The impulse breaks the local high in purple. The next candle confirms the gap shaded in blue.',
+        ru: 'Импульс пробивает локальный максимум, отмеченный фиолетовым. Следующая свеча подтверждает разрыв, выделенный синим.',
+      },
+      {
+        bar: 12,
+        en: 'On the first return, the wick enters the gap without reaching the far edge. The bullish close above the gap signals a long.',
+        ru: 'При первом возврате тень входит в разрыв и не доходит до дальней границы. Растущая свеча закрывается выше разрыва и даёт сигнал на покупку.',
       },
     ],
   },
